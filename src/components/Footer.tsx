@@ -105,12 +105,24 @@ export default function Footer() {
           <p className="text-bg/40 text-xs">
             © {new Date().getFullYear()} Luca Vizza. Tutti i diritti riservati.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:pr-32">
             <Link
               href="/privacy"
               className="text-xs text-bg/60 hover:text-bg transition-colors underline underline-offset-2"
             >
               Informativa Privacy
+            </Link>
+            <Link
+              href="/moltecosestrane/privacy"
+              className="text-xs text-bg/40 hover:text-bg/70 transition-colors"
+            >
+              MolteCoseStrane – Privacy app
+            </Link>
+            <Link
+              href="/moltecosestrane/termini"
+              className="text-xs text-bg/40 hover:text-bg/70 transition-colors"
+            >
+              Termini app
             </Link>
             <Link
               href="/contatti"
