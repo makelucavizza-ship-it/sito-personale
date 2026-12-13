@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/audit`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/contatti`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/portfolio`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/moltecosestrane/privacy`, lastModified: new Date("2026-12-13"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/moltecosestrane/termini`, lastModified: new Date("2026-12-13"), changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/risorse/bandi-digitalizzazione-romagna`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
   ];
 
