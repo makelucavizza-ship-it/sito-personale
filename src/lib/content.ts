@@ -41,14 +41,13 @@ export interface Reel {
   client: string;
   service: ServiceSlug;
   text: string;
+  pubblicato: boolean;
 }
 
-export interface SocialProfile extends Reel {
-  image?: string;
-}
-
-export function getPortfolio(): { reel: Reel[]; profili: SocialProfile[] } {
+// Solo i reel con l'ok del cliente ("pubblicato": true in reel.json).
+export function getPortfolio(): { reel: Reel[] } {
   const raw = fs.readFileSync(path.join(contentDir, "portfolio", "reel.json"), "utf-8");
   const data = JSON.parse(raw);
-  return { reel: data.reel ?? [], profili: data.profili ?? [] };
+  const reel: Reel[] = (data.reel ?? []).filter((r: Reel) => r.pubblicato === true);
+  return { reel };
 }

@@ -120,8 +120,7 @@ export default function ChiSonoPage() {
             >
               Molte Cose Strane
             </a>
-            . Giro e monto ogni video da solo, quindi è il posto giusto per vedere come
-            lavoro con la videocamera.
+            : video creati con l&apos;AI che produco e monto da solo.
           </p>
         </section>
 

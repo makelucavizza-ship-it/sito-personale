@@ -15,6 +15,8 @@ items:
     text: "Taglio, ritmo, sottotitoli e musica. Formati verticali per reel e TikTok."
   - title: "Il tuo materiale"
     text: "Hai già girato col telefono? Mandami i file e li monto io."
+  - title: "Strumenti AI nel montaggio"
+    text: "Li uso per accorciare i passaggi ripetitivi e per avere un risultato più professionale. Il video resta girato dal vero, non generato."
 note: "Per le riprese ci accordiamo su data e luogo. Il montaggio lo faccio anche a distanza."
 steps:
   - "Mi scrivi su WhatsApp e mi racconti cosa vuoi mostrare."

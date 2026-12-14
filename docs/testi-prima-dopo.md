@@ -60,8 +60,8 @@ I testi legali (privacy, pagine dell'app MolteCoseStrane) sono in fondo: lì ho 
 
 ### Sezioni nuove
 
-- **Lavori recenti.** "Reel pubblicati dai miei clienti su Instagram." Link: "Tutti i lavori →". Segnaposto reel senza consenso: "Il reel di [cliente] è ospitato su Instagram, che usa i suoi cookie." · "Mostra il reel qui" · "Guarda il reel su Instagram ↗"
-- **Molte Cose Strane.** "È il mio canale YouTube. Ogni video lo giro e lo monto io, quindi è il modo più diretto per vedere come lavoro." Link: "Vai al canale ↗". Se il feed non risponde: "I video sono su youtube.com/@moltecosestrane."
+- **Lavori recenti** (nascosta finché non c'è almeno un reel pubblicato). "Reel pubblicati dai miei clienti su Instagram." Link: "Tutti i lavori →". Segnaposto reel senza consenso: "Il reel di [cliente] è ospitato su Instagram, che usa i suoi cookie." · "Mostra il reel qui" · "Guarda il reel su Instagram ↗"
+- **Molte Cose Strane.** "È il mio canale YouTube. I video li creo con l'AI e li monto io, quindi è il modo più diretto per vedere che contenuti posso fare per te." Link: "Contenuti visivi AI →" · "Vai al canale ↗". Se il feed non risponde: "I video sono su youtube.com/@moltecosestrane."
 - **Sono Luca.** "Vivo in Romagna e lavoro online con attività di tutta Italia. Prima ho lavorato nel turismo, negli eventi e nella comunicazione. Oggi preparo foto e video per i social di chi non ha il tempo di farli da solo." Link: "Di più su di me →"
 - **Contatto** (stesso blocco in fondo a ogni pagina). "Mandami due foto su WhatsApp" · "Dimmi che attività hai e mandami qualche scatto fatto col telefono. Ti rispondo io, di solito in giornata." · pulsante + numero.
 
@@ -164,6 +164,8 @@ Le 9 FAQ e il loro JSON-LD FAQPage non ci sono più: nel nuovo ordine della home
 
 **Per chi è:** Chi vuole video veri del proprio locale e delle persone che ci lavorano.
 
+Videomaking ha una voce in più: "Strumenti AI nel montaggio: Li uso per accorciare i passaggi ripetitivi e per avere un risultato più professionale. Il video resta girato dal vero, non generato."
+
 Ogni pagina servizio chiude con "Un esempio" (i reel di quel servizio, se ci sono) e con il blocco contatto.
 
 ---
@@ -182,13 +184,15 @@ Ogni pagina servizio chiude con "Un esempio" (i reel di quel servizio, se ci son
 **Dopo**
 
 - Title: Lavori \| Luca Vizza
-- Description: Reel e profili social realizzati per i miei clienti, con l'AI o con la videocamera. Più i video del mio canale Molte Cose Strane.
+- Description: Video girati e montati per i miei clienti e i contenuti AI del mio canale YouTube, Molte Cose Strane.
 - H1: Quello che ho fatto finora
-- Testo: Qui trovi i contenuti così come sono usciti sui profili dei clienti.
-- Contenuti visivi AI: Miragià ×2, "Video generato con l'AI a partire dalle foto del negozio."
-- Social media: CAPS Security & Services, "Gestisco i loro profili: preparo il piano editoriale e le grafiche." · "Vedi il profilo Instagram ↗"
-- Videomaking e video editing: MP Rosanna Pellegrini, "Girato con la mia attrezzatura e montato per i social."
-- Molte Cose Strane (stesso testo della home)
+- Testo, finché non ci sono reel pubblicati: Qui sotto trovi il mio canale YouTube, Molte Cose Strane: video creati con l'AI e montati da me.
+- Testo, quando ci saranno: I video dei clienti sono come li trovi sui loro profili. In fondo c'è il mio canale YouTube, con i contenuti che creo con l'AI.
+- Videomaking e video editing (si vede solo quando i reel sono pubblicati): "Nel montaggio uso anche strumenti AI: accorciano i passaggi ripetitivi e rendono il risultato più professionale. Le riprese restano vere."
+  - Miragià ×2: "Montaggio per i social." (in attesa di ok)
+  - MP Rosanna Pellegrini: "Girato con la mia attrezzatura e montato per i social." (in attesa di ok)
+- CAPS: tolto.
+- Molte Cose Strane, in fondo (stesso testo della home)
 - Contatto: "Vuoi qualcosa di simile per la tua attività?"
 
 ---
@@ -216,7 +220,7 @@ Ogni pagina servizio chiude con "Un esempio" (i reel di quel servizio, se ci son
 - Citazione: "Cresciamo insieme con l'AI"
 - Badge foto: Romagna, online in tutta Italia
 - Cosa faccio: i tre servizi con il testo della card
-- Ho anche un canale YouTube, Molte Cose Strane. Giro e monto ogni video da solo, quindi è il posto giusto per vedere come lavoro con la videocamera.
+- Ho anche un canale YouTube, Molte Cose Strane: video creati con l'AI che produco e monto da solo.
 - Come lavoro: Rispondo io (Su WhatsApp trovi me, non un assistente.) · Approvi tu (Ogni contenuto lo vedi prima che esca.) · A distanza, quando si può (Per i contenuti AI, i social e il montaggio non serve vederci. Per le riprese ci accordiamo.)
 - Contatto: "Parliamo della tua attività"
 

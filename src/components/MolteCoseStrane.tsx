@@ -1,4 +1,5 @@
 import { getLatestVideos, MCS_CHANNEL_URL } from "@/lib/youtube";
+import Link from "next/link";
 import YouTubeLite from "./YouTubeLite";
 
 // Ultimi 3 video del canale. Usato in home e in /portfolio.
@@ -17,18 +18,26 @@ export default async function MolteCoseStrane({ headingLevel = "h2" }: { heading
             Molte Cose Strane
           </Heading>
           <p className="text-primary/80 max-w-xl leading-relaxed">
-            È il mio canale YouTube. Ogni video lo giro e lo monto io, quindi è il
-            modo più diretto per vedere come lavoro.
+            È il mio canale YouTube. I video li creo con l&apos;AI e li monto io, quindi
+            è il modo più diretto per vedere che contenuti posso fare per te.
           </p>
         </div>
-        <a
-          href={MCS_CHANNEL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm font-bold text-coral-ink underline underline-offset-2 hover:text-primary whitespace-nowrap"
-        >
-          Vai al canale ↗
-        </a>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link
+            href="/servizi/contenuti-visivi-ai"
+            className="text-sm font-bold text-coral-ink underline underline-offset-2 hover:text-primary whitespace-nowrap"
+          >
+            Contenuti visivi AI →
+          </Link>
+          <a
+            href={MCS_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-bold text-coral-ink underline underline-offset-2 hover:text-primary whitespace-nowrap"
+          >
+            Vai al canale ↗
+          </a>
+        </div>
       </div>
 
       {videos.length > 0 ? (

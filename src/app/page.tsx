@@ -88,27 +88,30 @@ export default function HomePage() {
           <ServicesGrid services={services} />
         </section>
 
-        <section id="lavori" className="py-16 scroll-mt-20">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-            <div>
-              <h2
-                className="text-4xl md:text-5xl font-bold text-primary mb-4"
-                style={{ fontFamily: "Phenomena, sans-serif" }}
-              >
-                Lavori recenti
-              </h2>
-              <p className="text-primary/80 text-lg max-w-xl">
-                Reel pubblicati dai miei clienti su Instagram.
-              </p>
+        <div id="lavori" className="scroll-mt-20">
+          {reel.length > 0 && (
+          <section className="py-16">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+              <div>
+                <h2
+                  className="text-4xl md:text-5xl font-bold text-primary mb-4"
+                  style={{ fontFamily: "Phenomena, sans-serif" }}
+                >
+                  Lavori recenti
+                </h2>
+                <p className="text-primary/80 text-lg max-w-xl">
+                  Reel pubblicati dai miei clienti su Instagram.
+                </p>
+              </div>
+              <Link href="/portfolio" className="text-sm font-bold text-coral-ink underline underline-offset-2">
+                Tutti i lavori →
+              </Link>
             </div>
-            <Link href="/portfolio" className="text-sm font-bold text-coral-ink underline underline-offset-2">
-              Tutti i lavori →
-            </Link>
-          </div>
-          <ReelGrid reel={reel} />
-        </section>
-
-        <MolteCoseStrane />
+            <ReelGrid reel={reel} />
+          </section>
+          )}
+          <MolteCoseStrane />
+        </div>
 
         <section className="py-16 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-12 items-center">
           <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden bg-gradient-to-br from-accent-1/20 to-accent-5/15">

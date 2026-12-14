@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import ReelGrid from "@/components/ReelGrid";
 import MolteCoseStrane from "@/components/MolteCoseStrane";
@@ -7,7 +6,7 @@ import ContactSection from "@/components/ContactSection";
 import { getPortfolio, getServices } from "@/lib/content";
 
 const DESCRIPTION =
-  "Reel e profili social realizzati per i miei clienti, con l'AI o con la videocamera. Più i video del mio canale Molte Cose Strane.";
+  "Video girati e montati per i miei clienti e i contenuti AI del mio canale YouTube, Molte Cose Strane.";
 
 export const metadata: Metadata = {
   title: "Lavori",
@@ -21,7 +20,7 @@ export const revalidate = 21600;
 
 export default function PortfolioPage() {
   const services = getServices();
-  const { reel, profili } = getPortfolio();
+  const { reel } = getPortfolio();
 
   return (
     <div className="pt-24">
@@ -40,14 +39,15 @@ export default function PortfolioPage() {
             Quello che ho fatto finora
           </h1>
           <p className="text-xl text-primary/80 max-w-2xl leading-relaxed">
-            Qui trovi i contenuti così come sono usciti sui profili dei clienti.
+            {reel.length > 0
+              ? "I video dei clienti sono come li trovi sui loro profili. In fondo c'è il mio canale YouTube, con i contenuti che creo con l'AI."
+              : "Qui sotto trovi il mio canale YouTube, Molte Cose Strane: video creati con l'AI e montati da me."}
           </p>
         </section>
 
         {services.map((s) => {
           const items = reel.filter((r) => r.service === s.slug);
-          const profiles = profili.filter((p) => p.service === s.slug);
-          if (items.length === 0 && profiles.length === 0) return null;
+          if (items.length === 0) return null;
           return (
             <section key={s.slug} className="py-12 border-t border-primary/10">
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
@@ -65,43 +65,13 @@ export default function PortfolioPage() {
                   Il servizio →
                 </Link>
               </div>
-              {items.length > 0 && <ReelGrid reel={items} />}
-              {profiles.length > 0 && (
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {profiles.map((p) => (
-                    <li key={p.url}>
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex gap-5 items-center rounded-2xl border-2 border-primary/10 bg-white/50 p-4 hover:border-primary/30 transition-colors"
-                      >
-                        {p.image && (
-                          <Image
-                            src={p.image}
-                            alt=""
-                            width={96}
-                            height={96}
-                            className="w-24 h-24 rounded-xl object-cover flex-shrink-0"
-                          />
-                        )}
-                        <span>
-                          <span
-                            className="block font-bold text-primary"
-                            style={{ fontFamily: "Phenomena, sans-serif" }}
-                          >
-                            {p.client}
-                          </span>
-                          <span className="block text-sm text-primary/80 leading-relaxed mb-2">{p.text}</span>
-                          <span className="text-sm font-bold text-coral-ink group-hover:underline">
-                            Vedi il profilo Instagram ↗
-                          </span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              {s.slug === "videomaking" && (
+                <p className="text-primary/80 max-w-2xl leading-relaxed mb-8">
+                  Nel montaggio uso anche strumenti AI: accorciano i passaggi ripetitivi e
+                  rendono il risultato più professionale. Le riprese restano vere.
+                </p>
               )}
+              <ReelGrid reel={items} />
             </section>
           );
         })}
