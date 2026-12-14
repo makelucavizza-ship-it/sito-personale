@@ -16,6 +16,7 @@ const config: Config = {
         "accent-4": "#544fb3",
         "accent-5": "#5ed5bf",
         coral: "#ee826d",
+        "coral-ink": "#b4492c",
         bg: "#f5f0eb",
       },
       fontFamily: {

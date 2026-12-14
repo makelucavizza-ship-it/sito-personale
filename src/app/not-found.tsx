@@ -23,7 +23,7 @@ export default function NotFound() {
         >
           Pagina non trovata
         </h1>
-        <p className="text-primary/60 mb-10 leading-relaxed">
+        <p className="text-primary/80 mb-10 leading-relaxed">
           Questa pagina non esiste o è stata spostata.
           Torna alla home oppure scrivimi.
         </p>

@@ -19,7 +19,7 @@ export default function ContattiPage() {
       <div className="max-w-3xl mx-auto px-6">
         <section className="py-12 md:py-16">
           <span
-            className="inline-block text-sm font-bold text-accent-5 uppercase tracking-widest mb-4"
+            className="inline-block text-sm font-bold text-[#1d7a69] uppercase tracking-widest mb-4"
             style={{ fontFamily: "Phenomena, sans-serif" }}
           >
             Contatti
@@ -31,24 +31,24 @@ export default function ContattiPage() {
             Scrivimi su WhatsApp
           </h1>
           <ColorBar className="w-32 mb-8" height={4} />
-          <p className="text-lg text-primary/70 leading-relaxed mb-4 max-w-xl">
+          <p className="text-lg text-primary/80 leading-relaxed mb-4 max-w-xl">
             Dimmi che attività hai e cosa pubblichi adesso. Se vuoi, allega qualche
             foto fatta col telefono: mi basta per capire da dove partire.
           </p>
-          <p className="text-lg text-primary/70 leading-relaxed mb-10 max-w-xl">
+          <p className="text-lg text-primary/80 leading-relaxed mb-10 max-w-xl">
             Ti rispondo io, di solito in giornata.
           </p>
           <WhatsAppCTA />
         </section>
 
         <section className="py-10 border-t border-primary/10 space-y-4">
-          <p className="text-primary/60">
+          <p className="text-primary/80">
             Preferisci l&apos;email?{" "}
-            <a href="mailto:info@lucavizza.it" className="text-primary underline underline-offset-2 hover:text-coral">
+            <a href="mailto:info@lucavizza.it" className="text-primary underline underline-offset-2 hover:text-coral-ink">
               info@lucavizza.it
             </a>
           </p>
-          <p className="text-primary/60">
+          <p className="text-primary/80">
             Mi trovi anche su{" "}
             <a
               href="https://www.instagram.com/makevizza/"

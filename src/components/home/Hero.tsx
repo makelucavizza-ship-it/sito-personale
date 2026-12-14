@@ -14,16 +14,8 @@ const COMPETENZE = [
   "Riprese e montaggio",
 ];
 
-const COLORS = [
-  "#3ad3ef",
-  "#5ed5bf",
-  "#5bc783",
-  "#ffbd59",
-  "#544fb3",
-  "#ee826d",
-  "#3ad3ef",
-  "#5bc783",
-];
+// Versioni scure dei colori accent, leggibili su sfondo chiaro
+const COLORS = ["#0b6c7e", "#1a6e5f", "#256e41", "#8a5d00", "#544fb3", "#b4492c"];
 
 function useTypewriter(words: string[], speed = 60, pause = 1800) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -100,12 +92,12 @@ export default function Hero() {
               style={{ fontFamily: "Phenomena, sans-serif", letterSpacing: "-0.03em" }}
             >
               Dalle foto fatte col telefono{" "}
-              <span className="text-coral">a immagini e video che vendono.</span>
+              <span className="text-coral-ink">a immagini e video che vendono.</span>
             </h1>
 
             {/* Claim visivo */}
             <p
-              className="text-xl md:text-2xl text-primary/60 mb-6"
+              className="text-xl md:text-2xl text-primary/80 mb-6"
               style={{ fontFamily: "Phenomena, sans-serif" }}
             >
               Cresciamo insieme con l&apos;AI.
@@ -115,7 +107,7 @@ export default function Hero() {
             <ColorBar className="w-48 mb-8" height={5} />
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl text-primary/70 max-w-md mb-10 leading-relaxed">
+            <p className="text-lg md:text-xl text-primary/80 max-w-md mb-10 leading-relaxed">
               Mi mandi gli scatti del tuo locale o dei tuoi prodotti. Con l&apos;AI li
               trasformo in foto curate e video brevi, pronti per i social.
             </p>
@@ -124,7 +116,7 @@ export default function Hero() {
             <WhatsAppCTA />
             <a
               href="#lavori"
-              className="inline-block mt-6 text-sm font-bold text-primary/60 hover:text-coral underline underline-offset-4"
+              className="inline-block mt-6 text-sm font-bold text-primary/80 hover:text-coral-ink-ink underline underline-offset-4"
             >
               Guarda prima qualche lavoro ↓
             </a>
@@ -155,7 +147,7 @@ export default function Hero() {
 
         {/* Scroll indicator */}
         <motion.div
-          className="mt-16 flex items-center gap-2 text-primary/30"
+          className="mt-16 flex items-center gap-2 text-primary/30" aria-hidden="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
@@ -165,7 +157,7 @@ export default function Hero() {
             animate={{ scaleY: [1, 0.5, 1] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           />
-          <span className="text-xs tracking-widest uppercase">scroll</span>
+          <span className="text-xs tracking-widest uppercase text-primary/80">scroll</span>
         </motion.div>
       </div>
 

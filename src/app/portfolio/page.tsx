@@ -7,7 +7,7 @@ import ContactSection from "@/components/ContactSection";
 import { getPortfolio, getServices } from "@/lib/content";
 
 const DESCRIPTION =
-  "Reel e contenuti realizzati per i miei clienti: video generati con l'AI, riprese e montaggio, gestione social. Più i video del mio canale Molte Cose Strane.";
+  "Reel e profili social realizzati per i miei clienti, con l'AI o con la videocamera. Più i video del mio canale Molte Cose Strane.";
 
 export const metadata: Metadata = {
   title: "Lavori",
@@ -28,7 +28,7 @@ export default function PortfolioPage() {
       <div className="max-w-5xl mx-auto px-6">
         <section className="py-12 md:py-16">
           <span
-            className="inline-block text-sm font-bold text-coral uppercase tracking-widest mb-4"
+            className="inline-block text-sm font-bold text-coral-ink uppercase tracking-widest mb-4"
             style={{ fontFamily: "Phenomena, sans-serif" }}
           >
             Lavori
@@ -39,7 +39,7 @@ export default function PortfolioPage() {
           >
             Quello che ho fatto finora
           </h1>
-          <p className="text-xl text-primary/70 max-w-2xl leading-relaxed">
+          <p className="text-xl text-primary/80 max-w-2xl leading-relaxed">
             Qui trovi i contenuti così come sono usciti sui profili dei clienti.
           </p>
         </section>
@@ -60,7 +60,7 @@ export default function PortfolioPage() {
                 </h2>
                 <Link
                   href={`/servizi/${s.slug}`}
-                  className="text-sm font-bold text-coral underline underline-offset-2"
+                  className="text-sm font-bold text-coral-ink underline underline-offset-2"
                 >
                   Il servizio →
                 </Link>
@@ -92,8 +92,8 @@ export default function PortfolioPage() {
                           >
                             {p.client}
                           </span>
-                          <span className="block text-sm text-primary/60 leading-relaxed mb-2">{p.text}</span>
-                          <span className="text-sm font-bold text-coral group-hover:underline">
+                          <span className="block text-sm text-primary/80 leading-relaxed mb-2">{p.text}</span>
+                          <span className="text-sm font-bold text-coral-ink group-hover:underline">
                             Vedi il profilo Instagram ↗
                           </span>
                         </span>

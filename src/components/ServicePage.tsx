@@ -27,9 +27,10 @@ export default function ServicePage({ service }: { service: Service }) {
       <div className="max-w-5xl mx-auto px-6">
         <section className="py-12 md:py-16">
           <span
-            className="inline-block text-sm font-bold uppercase tracking-widest mb-4"
-            style={{ fontFamily: "Phenomena, sans-serif", color: service.color }}
+            className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest mb-4 text-primary/80"
+            style={{ fontFamily: "Phenomena, sans-serif" }}
           >
+            <span className="w-8 h-1.5 rounded-full" style={{ backgroundColor: service.color }} />
             Servizio
           </span>
           <h1
@@ -38,7 +39,7 @@ export default function ServicePage({ service }: { service: Service }) {
           >
             {service.h1}
           </h1>
-          <p className="text-xl text-primary/70 max-w-2xl leading-relaxed mb-8">{service.intro}</p>
+          <p className="text-xl text-primary/80 max-w-2xl leading-relaxed mb-8">{service.intro}</p>
           <WhatsAppCTA />
         </section>
 
@@ -58,7 +59,7 @@ export default function ServicePage({ service }: { service: Service }) {
                 >
                   {it.title}
                 </h3>
-                <p className="text-primary/70 leading-relaxed">{it.text}</p>
+                <p className="text-primary/80 leading-relaxed">{it.text}</p>
               </li>
             ))}
           </ul>
@@ -109,7 +110,7 @@ export default function ServicePage({ service }: { service: Service }) {
               >
                 Un esempio
               </h2>
-              <Link href="/portfolio" className="text-sm font-bold text-coral underline underline-offset-2">
+              <Link href="/portfolio" className="text-sm font-bold text-coral-ink underline underline-offset-2">
                 Tutti i lavori →
               </Link>
             </div>

@@ -38,7 +38,7 @@ export function WhatsAppCTA({
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary/70 hover:text-primary text-base tabular-nums underline-offset-4 hover:underline"
+          className="text-primary/80 hover:text-primary text-base tabular-nums underline-offset-4 hover:underline"
         >
           {WHATSAPP_DISPLAY}
         </a>

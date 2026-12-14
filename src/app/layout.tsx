@@ -19,7 +19,7 @@ const dmSerif = DM_Serif_Display({
   display: "swap",
 });
 
-const DEFAULT_TITLE = "Luca Vizza | Foto, video e social con l'AI";
+const DEFAULT_TITLE = "Luca Vizza | Contenuti AI e video per i social";
 const DEFAULT_DESCRIPTION =
   "Trasformo le foto fatte col telefono in immagini e video che fanno vendere. Contenuti visivi AI, social media e videomaking per PMI italiane.";
 

@@ -18,7 +18,7 @@ export default function ContactSection({
         >
           {title}
         </h2>
-        <p className="text-lg text-primary/70 max-w-xl mb-8 leading-relaxed">{text}</p>
+        <p className="text-lg text-primary/80 max-w-xl mb-8 leading-relaxed">{text}</p>
         <WhatsAppCTA />
       </div>
     </section>

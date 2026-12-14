@@ -6,7 +6,7 @@ import ContactSection from "@/components/ContactSection";
 import { getServices } from "@/lib/content";
 import { MCS_CHANNEL_URL } from "@/lib/youtube";
 
-const TITLE = "Chi sono | Luca Vizza, contenuti AI, social e video";
+const TITLE = "Chi sono | Luca Vizza";
 const DESCRIPTION =
   "Sono Luca Vizza, vivo in Romagna e lavoro online in tutta Italia. Faccio contenuti visivi con l'AI, social media e video per piccole attività.";
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const COME_LAVORO = [
   { title: "Rispondo io", text: "Su WhatsApp trovi me, non un assistente." },
-  { title: "Approvi tu", text: "Ogni foto, video o post lo vedi prima che esca." },
+  { title: "Approvi tu", text: "Ogni contenuto lo vedi prima che esca." },
   {
     title: "A distanza, quando si può",
     text: "Per i contenuti AI, i social e il montaggio non serve vederci. Per le riprese ci accordiamo.",
@@ -36,7 +36,7 @@ export default function ChiSonoPage() {
         <section className="py-12 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           <div>
             <span
-              className="inline-block text-sm font-bold text-accent-3 uppercase tracking-widest mb-4"
+              className="inline-block text-sm font-bold text-[#256e41] uppercase tracking-widest mb-4"
               style={{ fontFamily: "Phenomena, sans-serif" }}
             >
               Chi sono
@@ -52,17 +52,17 @@ export default function ChiSonoPage() {
               Ho 36 anni e vivo in Romagna. Ho lavorato nella scuola, nel turismo,
               negli eventi e nella comunicazione.
             </p>
-            <p className="text-lg text-primary/70 leading-relaxed mb-5">
+            <p className="text-lg text-primary/80 leading-relaxed mb-5">
               All&apos;ITS Academy Turismo Emilia-Romagna ho capito come ragionano le
               piccole imprese: cosa le fa funzionare e cosa le frena. Una delle cose che
               le frena è il tempo. Pubblicano tanto, ma con foto e video fatti di corsa.
             </p>
-            <p className="text-lg text-primary/70 leading-relaxed mb-5">
+            <p className="text-lg text-primary/80 leading-relaxed mb-5">
               Il mio lavoro parte da lì. Uso l&apos;AI per migliorare e animare le foto
               che hai già, la videocamera quando serve girare dal vivo. E se non hai tempo
               per i social, me ne occupo io.
             </p>
-            <p className="text-base text-primary/60 italic border-l-2 border-accent-1 pl-4">
+            <p className="text-base text-primary/80 italic border-l-2 border-accent-1 pl-4">
               &ldquo;Cresciamo insieme con l&apos;AI&rdquo;
             </p>
           </div>
@@ -101,22 +101,22 @@ export default function ChiSonoPage() {
               <li key={s.slug} className="border-l-4 pl-5" style={{ borderColor: s.color }}>
                 <Link
                   href={`/servizi/${s.slug}`}
-                  className="text-xl font-bold text-primary hover:text-coral transition-colors"
+                  className="text-xl font-bold text-primary hover:text-coral-ink transition-colors"
                   style={{ fontFamily: "Phenomena, sans-serif" }}
                 >
                   {s.name} →
                 </Link>
-                <p className="text-primary/70 leading-relaxed mt-1">{s.card}</p>
+                <p className="text-primary/80 leading-relaxed mt-1">{s.card}</p>
               </li>
             ))}
           </ul>
-          <p className="text-lg text-primary/70 leading-relaxed mt-10 max-w-2xl">
+          <p className="text-lg text-primary/80 leading-relaxed mt-10 max-w-2xl">
             Ho anche un canale YouTube,{" "}
             <a
               href={MCS_CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-coral underline underline-offset-2"
+              className="text-coral-ink underline underline-offset-2"
             >
               Molte Cose Strane
             </a>
@@ -141,7 +141,7 @@ export default function ChiSonoPage() {
                 >
                   {v.title}
                 </h3>
-                <p className="text-primary/70 leading-relaxed">{v.text}</p>
+                <p className="text-primary/80 leading-relaxed">{v.text}</p>
               </li>
             ))}
           </ul>

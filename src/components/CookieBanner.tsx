@@ -87,11 +87,11 @@ export default function CookieBanner() {
             </h2>
           </div>
 
-          <p className="text-sm text-primary/70 leading-relaxed mb-5">
+          <p className="text-sm text-primary/80 leading-relaxed mb-5">
             Questo sito usa cookie tecnici necessari al funzionamento. Con il tuo consenso potremmo
             usare cookie analitici (per capire come usi il sito) e di marketing, che servono
             anche a mostrare i reel di Instagram dentro le pagine.{" "}
-            <Link href="/privacy" className="text-coral underline underline-offset-2">
+            <Link href="/privacy" className="text-coral-ink underline underline-offset-2">
               Informativa completa
             </Link>
             .
@@ -102,7 +102,7 @@ export default function CookieBanner() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-primary">Necessari</p>
-                  <p className="text-xs text-primary/50">Richiesti per il funzionamento del sito. Non disattivabili.</p>
+                  <p className="text-xs text-primary/75">Richiesti per il funzionamento del sito. Non disattivabili.</p>
                 </div>
                 <div className="w-10 h-5 rounded-full bg-coral flex-shrink-0 relative">
                   <div className="absolute right-1 top-1 w-3 h-3 bg-white rounded-full" />
@@ -112,7 +112,7 @@ export default function CookieBanner() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-primary">Analitici</p>
-                  <p className="text-xs text-primary/50">Ci aiutano a capire come viene usato il sito (dati aggregati e anonimi).</p>
+                  <p className="text-xs text-primary/75">Ci aiutano a capire come viene usato il sito (dati aggregati e anonimi).</p>
                 </div>
                 <button
                   role="switch"
@@ -133,7 +133,7 @@ export default function CookieBanner() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-primary">Marketing</p>
-                  <p className="text-xs text-primary/50">Annunci pertinenti su altri siti e contenuti di Instagram incorporati nelle pagine.</p>
+                  <p className="text-xs text-primary/75">Annunci pertinenti su altri siti e contenuti di Instagram incorporati nelle pagine.</p>
                 </div>
                 <button
                   role="switch"
@@ -180,7 +180,7 @@ export default function CookieBanner() {
             )}
             <button
               onClick={rejectAll}
-              className="flex-1 px-5 py-3 rounded-full border-2 border-primary/10 text-primary/50 font-bold text-sm hover:border-primary/20 transition-colors"
+              className="flex-1 px-5 py-3 rounded-full border-2 border-primary/10 text-primary/75 font-bold text-sm hover:border-primary/20 transition-colors"
               style={{ fontFamily: "Phenomena, sans-serif" }}
             >
               Rifiuta tutti

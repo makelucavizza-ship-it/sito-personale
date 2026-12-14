@@ -9,7 +9,7 @@ import ContactSection from "@/components/ContactSection";
 import { getPortfolio, getServices } from "@/lib/content";
 import { WHATSAPP_URL } from "@/lib/whatsapp";
 
-const TITLE = "Foto, video e social con l'AI per PMI | Luca Vizza";
+const TITLE = "Foto e video con l'AI per i social delle PMI | Luca Vizza";
 const DESCRIPTION =
   "Trasformo le foto fatte col telefono in immagini e video che fanno vendere. Contenuti visivi AI, social media e videomaking per food, hospitality, beauty e retail in tutta Italia.";
 
@@ -82,7 +82,7 @@ export default function HomePage() {
           >
             Cosa faccio
           </h2>
-          <p className="text-primary/70 text-lg max-w-xl mb-10">
+          <p className="text-primary/80 text-lg max-w-xl mb-10">
             Tre servizi. Puoi prenderne uno o metterli insieme.
           </p>
           <ServicesGrid services={services} />
@@ -97,11 +97,11 @@ export default function HomePage() {
               >
                 Lavori recenti
               </h2>
-              <p className="text-primary/70 text-lg max-w-xl">
+              <p className="text-primary/80 text-lg max-w-xl">
                 Reel pubblicati dai miei clienti su Instagram.
               </p>
             </div>
-            <Link href="/portfolio" className="text-sm font-bold text-coral underline underline-offset-2">
+            <Link href="/portfolio" className="text-sm font-bold text-coral-ink underline underline-offset-2">
               Tutti i lavori →
             </Link>
           </div>
@@ -127,12 +127,12 @@ export default function HomePage() {
             >
               Sono Luca
             </h2>
-            <p className="text-lg text-primary/70 max-w-2xl leading-relaxed mb-4">
+            <p className="text-lg text-primary/80 max-w-2xl leading-relaxed mb-4">
               Vivo in Romagna e lavoro online con attività di tutta Italia. Prima ho
-              lavorato nel turismo, negli eventi e nella comunicazione. Oggi faccio foto,
-              video e social per chi non ha il tempo di farli da solo.
+              lavorato nel turismo, negli eventi e nella comunicazione. Oggi preparo foto e
+              video per i social di chi non ha il tempo di farli da solo.
             </p>
-            <Link href="/chi-sono" className="text-sm font-bold text-coral underline underline-offset-2">
+            <Link href="/chi-sono" className="text-sm font-bold text-coral-ink underline underline-offset-2">
               Di più su di me →
             </Link>
           </div>

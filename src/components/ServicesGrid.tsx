@@ -18,8 +18,8 @@ export default function ServicesGrid({ services }: { services: Service[] }) {
             >
               {s.name}
             </h3>
-            <p className="text-primary/70 leading-relaxed mb-6">{s.card}</p>
-            <span className="mt-auto text-sm font-bold text-primary/60 group-hover:text-coral transition-colors">
+            <p className="text-primary/80 leading-relaxed mb-6">{s.card}</p>
+            <span className="mt-auto text-sm font-bold text-primary/80 group-hover:text-coral-ink transition-colors">
               Come funziona →
             </span>
           </Link>

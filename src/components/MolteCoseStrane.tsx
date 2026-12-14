@@ -16,7 +16,7 @@ export default async function MolteCoseStrane({ headingLevel = "h2" }: { heading
           >
             Molte Cose Strane
           </Heading>
-          <p className="text-primary/70 max-w-xl leading-relaxed">
+          <p className="text-primary/80 max-w-xl leading-relaxed">
             È il mio canale YouTube. Ogni video lo giro e lo monto io, quindi è il
             modo più diretto per vedere come lavoro.
           </p>
@@ -25,7 +25,7 @@ export default async function MolteCoseStrane({ headingLevel = "h2" }: { heading
           href={MCS_CHANNEL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-bold text-coral underline underline-offset-2 hover:text-primary whitespace-nowrap"
+          className="text-sm font-bold text-coral-ink underline underline-offset-2 hover:text-primary whitespace-nowrap"
         >
           Vai al canale ↗
         </a>
@@ -41,13 +41,13 @@ export default async function MolteCoseStrane({ headingLevel = "h2" }: { heading
           ))}
         </ul>
       ) : (
-        <p className="text-primary/60">
+        <p className="text-primary/80">
           I video sono su{" "}
           <a
             href={MCS_CHANNEL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-coral underline underline-offset-2"
+            className="text-coral-ink underline underline-offset-2"
           >
             youtube.com/@moltecosestrane
           </a>

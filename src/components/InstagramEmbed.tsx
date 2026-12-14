@@ -37,7 +37,7 @@ export default function InstagramEmbed({ url, label }: { url: string; label: str
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-sm font-bold text-coral underline underline-offset-2 hover:text-primary"
+      className="text-sm font-bold text-coral-ink underline underline-offset-2 hover:text-primary"
     >
       Guarda il reel su Instagram ↗
     </a>
@@ -45,8 +45,8 @@ export default function InstagramEmbed({ url, label }: { url: string; label: str
 
   if (!enabled) {
     return (
-      <div className="w-full max-w-[400px] aspect-[9/14] rounded-2xl border-2 border-dashed border-primary/15 bg-white/50 flex flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="text-sm text-primary/60 leading-relaxed">
+      <div className="w-full max-w-[400px] aspect-[4/5] rounded-2xl border-2 border-dashed border-primary/15 bg-white/50 flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <p className="text-sm text-primary/80 leading-relaxed">
           Il reel di {label} è ospitato su Instagram, che usa i suoi cookie.
         </p>
         <button
