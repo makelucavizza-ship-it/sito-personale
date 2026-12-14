@@ -15,6 +15,8 @@ export interface YouTubeVideo {
   title: string;
   published: string;
   thumbnail: string;
+  // Shorts verticali: il feed li linka come /shorts/ID
+  isShort: boolean;
 }
 
 async function resolveChannelId(): Promise<string | null> {
@@ -53,12 +55,15 @@ export function parseFeed(xml: string, limit: number): YouTubeVideo[] {
     const id = entry.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
     const title = entry.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const published = entry.match(/<published>([^<]+)<\/published>/)?.[1] ?? "";
+    const link = entry.match(/<link rel="alternate" href="([^"]+)"/)?.[1] ?? "";
     if (!id || !title) continue;
     videos.push({
       id,
       title: decodeXml(title.trim()),
       published,
       thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      // Il canale pubblica shorts: senza link nel feed si assume formato verticale
+      isShort: link ? link.includes("/shorts/") : true,
     });
     if (videos.length >= limit) break;
   }

@@ -178,7 +178,7 @@ Ogni pagina servizio chiude con "Un esempio" (i reel di quel servizio, se ci son
 - H1: Risultati concreti
 - Testo: Progetti reali, numeri veri. I clienti sono anonimizzati su loro richiesta — i risultati no.
 - Nota: In fase di costruzione — nuovi case study in arrivo.
-- Progetti: Alessandra Spadaro (sito web, in corso), CAPS Security & Services (social), DL Solar Clean (sito web, in arrivo). Le pagine di dettaglio avevano ancora "[DA COMPILARE]".
+- Progetti: tre case study (due siti web e una gestione social). Le pagine di dettaglio avevano ancora "[DA COMPILARE]".
 - CTA: Vuoi essere nel prossimo case study? Scrivimi per parlare del tuo progetto. · Contattami
 
 **Dopo**
@@ -188,9 +188,8 @@ Ogni pagina servizio chiude con "Un esempio" (i reel di quel servizio, se ci son
 - H1: Quello che ho fatto finora
 - Testo, finché non ci sono reel pubblicati: Qui sotto trovi il mio canale YouTube, Molte Cose Strane: video creati con l'AI e montati da me.
 - Testo, quando ci saranno: I video dei clienti sono come li trovi sui loro profili. In fondo c'è il mio canale YouTube, con i contenuti che creo con l'AI.
-- Videomaking e video editing (si vede solo quando i reel sono pubblicati): "Nel montaggio uso anche strumenti AI: accorciano i passaggi ripetitivi e rendono il risultato più professionale. Le riprese restano vere."
-  - Miragià ×2: "Montaggio per i social." (in attesa di ok)
-  - MP Rosanna Pellegrini: "Girato con la mia attrezzatura e montato per i social." (in attesa di ok)
+- Videomaking e video editing (si vede solo quando ci saranno reel di clienti pubblicati): "Nel montaggio uso anche strumenti AI: accorciano i passaggi ripetitivi e rendono il risultato più professionale. Le riprese restano vere."
+- Reel dei clienti: nessuno, finché non arrivano gli ok.
 - CAPS: tolto.
 - Molte Cose Strane, in fondo (stesso testo della home)
 - Contatto: "Vuoi qualcosa di simile per la tua attività?"

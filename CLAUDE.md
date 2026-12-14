@@ -86,7 +86,7 @@ Redirect 301 delle URL eliminate in `next.config.mjs`.
 
 ## Portfolio
 - Reel in `content/portfolio/reel.json` (URL Instagram senza parametri di tracking). Un reel compare solo con `"pubblicato": true`: va messo solo dopo l'ok del cliente
-- Miragià e MP Rosanna Pellegrini: entrambi sotto Videomaking e video editing, in attesa dell'ok dei clienti (`pubblicato: false`). CAPS non va inserito
+- Nessun reel di clienti va inserito (né nominato nel repo, che è pubblico) prima dell'ok del cliente
 - Nel video editing si usano strumenti AI per velocizzare e rendere il risultato più professionale: non sono "contenuti AI"
 - Embed ufficiale Instagram (blockquote + embed.js con next/script lazyOnload), caricato solo con consenso "marketing" del banner cookie, altrimenti card con link
 - Molte Cose Strane (https://www.youtube.com/@moltecosestrane): ultimi 3 video dal feed RSS letto lato server, revalidate 6 ore, senza API key. Thumbnail con click-to-play su youtube-nocookie. Channel ID in `src/lib/youtube.ts`
@@ -123,7 +123,7 @@ UPSTASH_REDIS_REST_TOKEN=
 
 ## Decisioni tecniche (aggiornare ad ogni step)
 - 2026-12-14: Riposizionamento su contenuti visivi AI, social e videomaking. Eliminate /servizi/automazione-ai, /servizi/marketing-digitale, /audit (+ /api/audit), /agenzie, /risorse/bandi-digitalizzazione-romagna, /api/contact e il form contatti, i case study dei siti web. Redirect 301 in next.config.mjs. Unico CTA WhatsApp. Portfolio rifatto con reel Instagram e feed YouTube di Molte Cose Strane. Gli embed di terze parti seguono la categoria "marketing" del banner cookie (evento `lv-consent-change`).
-- 2026-12-14: Reel di Miragià e RP spostati sotto Videomaking e nascosti finché i clienti non danno l'ok (flag `pubblicato`). Tolto CAPS. Molte Cose Strane presentato come contenuti AI.
+- 2026-12-14: Portfolio senza reel di clienti finché non arrivano gli ok. Tolto CAPS. Molte Cose Strane presentato come contenuti AI, video verticali (shorts).
 - 2026-12-13: Aggiunte /moltecosestrane/privacy e /moltecosestrane/termini (IT+EN, testo fornito da Luca, da non riscrivere) per la registrazione dell'app MolteCoseStrane Publisher su TikTok for Developers e Meta. Pubbliche e indicizzabili, in sitemap, link discreti nel footer accanto a Informativa Privacy. Componente condiviso AppLegalPage con lo stile di /privacy.
 - 2026-11-02: Aggiunta /clienti/miragia-arsn6bie, form di onboarding privato per Miragià (slug casuale, noindex + X-Robots-Tag da next.config, fuori da sitemap e robots.txt, senza nav/footer via SiteChrome). Invio con Resend in testo semplice a info@lucavizza.it da /api/onboarding/miragia, con honeypot, limite 5 invii/ora per IP (Redis se configurato, altrimenti in memoria) e nessun log del contenuto. Le password non vengono mai salvate nella bozza in localStorage.
 - 2026-09-24: Riscritti i contenuti di /open-day con il nuovo speech "1h15" concordato col tutor ITS: 6 domande (3 conoscitive consecutive senza slide, poi 3 domanda+blocco slide su bisogni/mestieri/project work), via i vecchi 7 blocchi tematici. Nuovo modello dati a layout (keyword/quote/split/icon-row/role-list) per le slide al posto del set fisso precedente.

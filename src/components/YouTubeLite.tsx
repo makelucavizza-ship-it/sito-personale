@@ -6,11 +6,17 @@ import type { YouTubeVideo } from "@/lib/youtube";
 
 // Thumbnail servita da next/image (nessuna richiesta a YouTube dal browser).
 // L'iframe youtube-nocookie si carica solo al click.
+// Shorts in 9:16: la thumbnail hqdefault (4:3) ha il video verticale al centro,
+// object-cover lo ritaglia esattamente.
 export default function YouTubeLite({ video }: { video: YouTubeVideo }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="relative aspect-video rounded-2xl overflow-hidden bg-primary">
+    <div
+      className={`relative rounded-2xl overflow-hidden bg-primary ${
+        video.isShort ? "aspect-[9/16]" : "aspect-video"
+      }`}
+    >
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -30,7 +36,7 @@ export default function YouTubeLite({ video }: { video: YouTubeVideo }) {
             src={video.thumbnail}
             alt=""
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes={video.isShort ? "(max-width: 768px) 80vw, 300px" : "(max-width: 768px) 100vw, 33vw"}
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <span className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />

@@ -1,26 +1,4 @@
 {
-  "_nota": "URL senza parametri di tracking. service: contenuti-visivi-ai | social-media | videomaking. Un reel compare sul sito solo con \"pubblicato\": true (serve l'ok del cliente).",
-  "reel": [
-    {
-      "url": "https://www.instagram.com/reel/Dg65oM6tXUu/",
-      "client": "Miragià",
-      "service": "videomaking",
-      "text": "Montaggio per i social.",
-      "pubblicato": false
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgxQpf8tzLl/",
-      "client": "Miragià",
-      "service": "videomaking",
-      "text": "Montaggio per i social.",
-      "pubblicato": false
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgFmvtuOl5_/",
-      "client": "MP Rosanna Pellegrini",
-      "service": "videomaking",
-      "text": "Girato con la mia attrezzatura e montato per i social.",
-      "pubblicato": false
-    }
-  ]
+  "_nota": "Inserire un reel solo dopo l'ok del cliente. URL senza parametri di tracking. service: contenuti-visivi-ai | social-media | videomaking. Compare sul sito solo con \"pubblicato\": true.",
+  "reel": []
 }
