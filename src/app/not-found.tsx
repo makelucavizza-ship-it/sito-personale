@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Pagina non trovata",
@@ -24,7 +25,7 @@ export default function NotFound() {
         </h1>
         <p className="text-primary/60 mb-10 leading-relaxed">
           Questa pagina non esiste o è stata spostata.
-          Torna alla home o usa i link qui sotto.
+          Torna alla home oppure scrivimi.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
@@ -34,13 +35,15 @@ export default function NotFound() {
           >
             Torna alla home →
           </Link>
-          <Link
-            href="/contatti"
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-4 rounded-full border-2 border-primary/20 text-primary font-bold hover:border-primary/50 transition-all inline-block"
             style={{ fontFamily: "Phenomena, sans-serif" }}
           >
-            Contattami
-          </Link>
+            Scrivimi su WhatsApp
+          </a>
         </div>
       </div>
     </div>

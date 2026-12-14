@@ -1,0 +1,32 @@
+{
+  "_nota": "URL senza parametri di tracking. service: contenuti-visivi-ai | social-media | videomaking",
+  "reel": [
+    {
+      "url": "https://www.instagram.com/reel/Dg65oM6tXUu/",
+      "client": "Miragià",
+      "service": "contenuti-visivi-ai",
+      "text": "Video generato con l'AI a partire dalle foto del negozio."
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgxQpf8tzLl/",
+      "client": "Miragià",
+      "service": "contenuti-visivi-ai",
+      "text": "Video generato con l'AI a partire dalle foto del negozio."
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgFmvtuOl5_/",
+      "client": "MP Rosanna Pellegrini",
+      "service": "videomaking",
+      "text": "Girato con la mia attrezzatura e montato per i social."
+    }
+  ],
+  "profili": [
+    {
+      "url": "https://www.instagram.com/C.a.p.s.security.service/",
+      "client": "CAPS Security & Services",
+      "service": "social-media",
+      "text": "Gestisco i loro profili social: piano editoriale, grafiche e pubblicazione.",
+      "image": "/portfolio/caps-security-services.jpg"
+    }
+  ]
+}

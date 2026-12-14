@@ -1,75 +1,116 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { getPortfolioItems } from "@/lib/markdown";
-import PortfolioFilter from "@/components/portfolio/PortfolioFilter";
+import ReelGrid from "@/components/ReelGrid";
+import MolteCoseStrane from "@/components/MolteCoseStrane";
+import ContactSection from "@/components/ContactSection";
+import { getPortfolio, getServices } from "@/lib/content";
+
+const DESCRIPTION =
+  "Reel e contenuti realizzati per i miei clienti: video generati con l'AI, riprese e montaggio, gestione social. Più i video del mio canale Molte Cose Strane.";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description:
-    "Case study e progetti di marketing digitale e AI automation. Risultati concreti per PMI italiane.",
+  title: "Lavori",
+  description: DESCRIPTION,
+  alternates: { canonical: "https://lucavizza.it/portfolio" },
+  openGraph: { title: "Lavori | Luca Vizza", description: DESCRIPTION, url: "https://lucavizza.it/portfolio" },
+  twitter: { title: "Lavori | Luca Vizza", description: DESCRIPTION },
 };
 
+export const revalidate = 21600;
+
 export default function PortfolioPage() {
-  const items = getPortfolioItems();
+  const services = getServices();
+  const { reel, profili } = getPortfolio();
 
   return (
     <div className="pt-24">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Hero */}
-        <section className="py-16 relative">
+      <div className="max-w-5xl mx-auto px-6">
+        <section className="py-12 md:py-16">
           <span
-            className="inline-block text-sm font-bold text-accent-2 uppercase tracking-widest mb-4"
+            className="inline-block text-sm font-bold text-coral uppercase tracking-widest mb-4"
             style={{ fontFamily: "Phenomena, sans-serif" }}
           >
-            Portfolio
+            Lavori
           </span>
           <h1
-            className="text-5xl md:text-7xl font-bold text-primary leading-none mb-6"
+            className="text-4xl md:text-6xl font-bold text-primary leading-[1.05] mb-6"
             style={{ fontFamily: "Phenomena, sans-serif" }}
           >
-            Risultati
-            <br />
-            <span className="text-accent-2">concreti</span>
+            Quello che ho fatto finora
           </h1>
-          <p className="text-xl text-primary/70 max-w-2xl mb-4 leading-relaxed">
-            Progetti reali, numeri veri. I clienti sono anonimizzati su loro
-            richiesta — i risultati no.
-          </p>
-          <p className="text-sm text-primary/40">
-            In fase di costruzione — nuovi case study in arrivo.
+          <p className="text-xl text-primary/70 max-w-2xl leading-relaxed">
+            Qui trovi i contenuti così come sono usciti sui profili dei clienti.
           </p>
         </section>
 
-        {/* Portfolio grid + filtro */}
-        <section className="py-8">
-          {items.length > 0 ? (
-            <PortfolioFilter items={items} />
-          ) : (
-            <div className="rounded-2xl border-2 border-dashed border-primary/10 p-12 text-center">
-              <p className="text-primary/40">Case study in arrivo.</p>
-            </div>
-          )}
-        </section>
+        {services.map((s) => {
+          const items = reel.filter((r) => r.service === s.slug);
+          const profiles = profili.filter((p) => p.service === s.slug);
+          if (items.length === 0 && profiles.length === 0) return null;
+          return (
+            <section key={s.slug} className="py-12 border-t border-primary/10">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
+                <h2
+                  className="text-3xl md:text-4xl font-bold text-primary"
+                  style={{ fontFamily: "Phenomena, sans-serif" }}
+                >
+                  <span className="inline-block w-8 h-1.5 rounded-full align-middle mr-3" style={{ backgroundColor: s.color }} />
+                  {s.name}
+                </h2>
+                <Link
+                  href={`/servizi/${s.slug}`}
+                  className="text-sm font-bold text-coral underline underline-offset-2"
+                >
+                  Il servizio →
+                </Link>
+              </div>
+              {items.length > 0 && <ReelGrid reel={items} />}
+              {profiles.length > 0 && (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {profiles.map((p) => (
+                    <li key={p.url}>
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex gap-5 items-center rounded-2xl border-2 border-primary/10 bg-white/50 p-4 hover:border-primary/30 transition-colors"
+                      >
+                        {p.image && (
+                          <Image
+                            src={p.image}
+                            alt=""
+                            width={96}
+                            height={96}
+                            className="w-24 h-24 rounded-xl object-cover flex-shrink-0"
+                          />
+                        )}
+                        <span>
+                          <span
+                            className="block font-bold text-primary"
+                            style={{ fontFamily: "Phenomena, sans-serif" }}
+                          >
+                            {p.client}
+                          </span>
+                          <span className="block text-sm text-primary/60 leading-relaxed mb-2">{p.text}</span>
+                          <span className="text-sm font-bold text-coral group-hover:underline">
+                            Vedi il profilo Instagram ↗
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })}
 
-        {/* CTA */}
-        <section className="py-16 border-t border-primary/10 text-center">
-          <h2
-            className="text-3xl font-bold text-primary mb-4"
-            style={{ fontFamily: "Phenomena, sans-serif" }}
-          >
-            Vuoi essere nel prossimo case study?
-          </h2>
-          <p className="text-primary/60 mb-8 max-w-xl mx-auto">
-            Scrivimi per parlare del tuo progetto.
-          </p>
-          <Link
-            href="/contatti"
-            className="px-8 py-4 rounded-full bg-gradient-to-br from-[#ee826d] to-[#c8582e] text-white font-bold hover:from-[#d4602a] hover:to-[#b84d24] transition-colors inline-block"
-            style={{ fontFamily: "Phenomena, sans-serif" }}
-          >
-            Contattami
-          </Link>
-        </section>
+        <div className="border-t border-primary/10">
+          <MolteCoseStrane />
+        </div>
+
+        <ContactSection title="Vuoi qualcosa di simile per la tua attività?" />
       </div>
     </div>
   );

@@ -2,19 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { WhatsAppCTA } from "@/components/WhatsAppButton";
 import Image from "next/image";
 import ColorBar from "@/components/ColorBar";
 
 const COMPETENZE = [
-  "Agenti vocali AI",
-  "WhatsApp Marketing",
-  "Social Media",
-  "Email Marketing",
-  "Meta & Google Ads",
-  "CRM personalizzati",
-  "SEO & Contenuti",
-  "Automazioni per PMI",
+  "Foto prodotto con l'AI",
+  "Spot brevi con l'AI",
+  "Reel e storie",
+  "Piano editoriale",
+  "Riprese e montaggio",
 ];
 
 const COLORS = [
@@ -99,17 +96,16 @@ export default function Hero() {
 
             {/* Headline */}
             <h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight mb-3"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight mb-3 text-balance"
               style={{ fontFamily: "Phenomena, sans-serif", letterSpacing: "-0.03em" }}
             >
-              Automazione AI e marketing digitale
-              <br />
-              <span className="text-coral">per PMI italiane.</span>
+              Dalle foto fatte col telefono{" "}
+              <span className="text-coral">a immagini e video che vendono.</span>
             </h1>
 
             {/* Claim visivo */}
             <p
-              className="text-xl md:text-2xl text-primary/50 mb-6"
+              className="text-xl md:text-2xl text-primary/60 mb-6"
               style={{ fontFamily: "Phenomena, sans-serif" }}
             >
               Cresciamo insieme con l&apos;AI.
@@ -120,29 +116,18 @@ export default function Hero() {
 
             {/* Subheadline */}
             <p className="text-lg md:text-xl text-primary/70 max-w-md mb-10 leading-relaxed">
-              Scopri quanto tempo e soldi stai perdendo senza AI — con il calcolatore gratuito.
+              Mi mandi gli scatti del tuo locale o dei tuoi prodotti. Con l&apos;AI li
+              trasformo in foto curate e video brevi, pronti per i social.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-3 items-center">
-              <Link
-                href="/audit"
-                className="px-7 py-3.5 rounded-full bg-gradient-to-br from-[#ee826d] to-[#c8582e] text-white font-bold text-base hover:from-[#d4602a] hover:to-[#b84d24] transition-all hover:scale-105 inline-block"
-                style={{ fontFamily: "Phenomena, sans-serif" }}
-              >
-                Calcolatore gratuito →
-              </Link>
-              <Link
-                href="/chi-sono"
-                className="px-7 py-3.5 rounded-full border-2 border-primary/20 text-primary font-bold text-base hover:border-primary/50 transition-all inline-block"
-                style={{ fontFamily: "Phenomena, sans-serif" }}
-              >
-                Chi sono
-              </Link>
-            </div>
-            <p className="text-primary/40 text-xs mt-3 max-w-sm leading-relaxed">
-              In 3 minuti ricevi una stima personalizzata dei processi automatizzabili nella tua attività.
-            </p>
+            {/* CTA */}
+            <WhatsAppCTA />
+            <a
+              href="#lavori"
+              className="inline-block mt-6 text-sm font-bold text-primary/60 hover:text-coral underline underline-offset-4"
+            >
+              Guarda prima qualche lavoro ↓
+            </a>
           </motion.div>
 
           {/* Right: photo */}

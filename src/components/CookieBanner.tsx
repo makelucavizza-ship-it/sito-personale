@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { CONSENT_EVENT, CONSENT_STORAGE_KEY } from "@/lib/consent";
 
-const STORAGE_KEY = "lv_cookie_consent";
+const STORAGE_KEY = CONSENT_STORAGE_KEY;
 
 type ConsentState = {
   necessary: true;
@@ -49,6 +50,8 @@ export default function CookieBanner() {
         ad_personalization: consent.marketing ? "granted" : "denied",
       });
     }
+    // Avvisa gli embed di terze parti (es. Instagram) che il consenso è cambiato
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     setVisible(false);
   }
 
@@ -86,7 +89,8 @@ export default function CookieBanner() {
 
           <p className="text-sm text-primary/70 leading-relaxed mb-5">
             Questo sito usa cookie tecnici necessari al funzionamento. Con il tuo consenso potremmo
-            usare cookie analitici (per capire come usi il sito) e di marketing.{" "}
+            usare cookie analitici (per capire come usi il sito) e di marketing, che servono
+            anche a mostrare i reel di Instagram dentro le pagine.{" "}
             <Link href="/privacy" className="text-coral underline underline-offset-2">
               Informativa completa
             </Link>
@@ -129,7 +133,7 @@ export default function CookieBanner() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-primary">Marketing</p>
-                  <p className="text-xs text-primary/50">Usati per mostrare annunci pertinenti su altri siti.</p>
+                  <p className="text-xs text-primary/50">Annunci pertinenti su altri siti e contenuti di Instagram incorporati nelle pagine.</p>
                 </div>
                 <button
                   role="switch"
