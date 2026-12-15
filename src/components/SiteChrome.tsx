@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Navigation from "./Navigation";
 import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
+import { WhatsAppFloating } from "./WhatsAppButton";
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -20,6 +21,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <Navigation />
       <main>{children}</main>
       <Footer />
+      <WhatsAppFloating />
       <CookieBanner />
     </>
   );

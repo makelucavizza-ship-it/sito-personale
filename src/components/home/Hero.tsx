@@ -2,31 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { WhatsAppCTA } from "@/components/WhatsAppButton";
 import Image from "next/image";
 import ColorBar from "@/components/ColorBar";
 
 const COMPETENZE = [
-  "Agenti vocali AI",
-  "WhatsApp Marketing",
-  "Social Media",
-  "Email Marketing",
-  "Meta & Google Ads",
-  "CRM personalizzati",
-  "SEO & Contenuti",
-  "Automazioni per PMI",
+  "Foto prodotto con l'AI",
+  "Spot brevi con l'AI",
+  "Reel e storie",
+  "Piano editoriale",
+  "Riprese e montaggio",
 ];
 
-const COLORS = [
-  "#3ad3ef",
-  "#5ed5bf",
-  "#5bc783",
-  "#ffbd59",
-  "#544fb3",
-  "#ee826d",
-  "#3ad3ef",
-  "#5bc783",
-];
+// Versioni scure dei colori accent, leggibili su sfondo chiaro
+const COLORS = ["#0b6c7e", "#1a6e5f", "#256e41", "#8a5d00", "#544fb3", "#b4492c"];
 
 function useTypewriter(words: string[], speed = 60, pause = 1800) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -99,17 +88,16 @@ export default function Hero() {
 
             {/* Headline */}
             <h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight mb-3"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight mb-3 text-balance"
               style={{ fontFamily: "Phenomena, sans-serif", letterSpacing: "-0.03em" }}
             >
-              Automazione AI e marketing digitale
-              <br />
-              <span className="text-coral">per PMI italiane.</span>
+              Dalle foto fatte col telefono{" "}
+              <span className="text-coral-ink">a immagini e video che vendono.</span>
             </h1>
 
             {/* Claim visivo */}
             <p
-              className="text-xl md:text-2xl text-primary/50 mb-6"
+              className="text-xl md:text-2xl text-primary/80 mb-6"
               style={{ fontFamily: "Phenomena, sans-serif" }}
             >
               Cresciamo insieme con l&apos;AI.
@@ -119,30 +107,19 @@ export default function Hero() {
             <ColorBar className="w-48 mb-8" height={5} />
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl text-primary/70 max-w-md mb-10 leading-relaxed">
-              Scopri quanto tempo e soldi stai perdendo senza AI — con il calcolatore gratuito.
+            <p className="text-lg md:text-xl text-primary/80 max-w-md mb-10 leading-relaxed">
+              Mi mandi gli scatti del tuo locale o dei tuoi prodotti. Con l&apos;AI li
+              trasformo in foto curate e video brevi, pronti per i social.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-3 items-center">
-              <Link
-                href="/audit"
-                className="px-7 py-3.5 rounded-full bg-gradient-to-br from-[#ee826d] to-[#c8582e] text-white font-bold text-base hover:from-[#d4602a] hover:to-[#b84d24] transition-all hover:scale-105 inline-block"
-                style={{ fontFamily: "Phenomena, sans-serif" }}
-              >
-                Calcolatore gratuito →
-              </Link>
-              <Link
-                href="/chi-sono"
-                className="px-7 py-3.5 rounded-full border-2 border-primary/20 text-primary font-bold text-base hover:border-primary/50 transition-all inline-block"
-                style={{ fontFamily: "Phenomena, sans-serif" }}
-              >
-                Chi sono
-              </Link>
-            </div>
-            <p className="text-primary/40 text-xs mt-3 max-w-sm leading-relaxed">
-              In 3 minuti ricevi una stima personalizzata dei processi automatizzabili nella tua attività.
-            </p>
+            {/* CTA */}
+            <WhatsAppCTA />
+            <a
+              href="#lavori"
+              className="inline-block mt-6 text-sm font-bold text-primary/80 hover:text-coral-ink-ink underline underline-offset-4"
+            >
+              Guarda prima qualche lavoro ↓
+            </a>
           </motion.div>
 
           {/* Right: photo */}
@@ -170,7 +147,7 @@ export default function Hero() {
 
         {/* Scroll indicator */}
         <motion.div
-          className="mt-16 flex items-center gap-2 text-primary/30"
+          className="mt-16 flex items-center gap-2 text-primary/30" aria-hidden="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
@@ -180,7 +157,7 @@ export default function Hero() {
             animate={{ scaleY: [1, 0.5, 1] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           />
-          <span className="text-xs tracking-widest uppercase">scroll</span>
+          <span className="text-xs tracking-widest uppercase text-primary/80">scroll</span>
         </motion.div>
       </div>
 

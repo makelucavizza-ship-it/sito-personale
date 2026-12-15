@@ -1,24 +1,31 @@
 # CLAUDE.md — Sito Personale Luca Vizza
 
 ## Progetto
-Sito personale professionale di Luca Vizza — freelance marketing digitale e AI automation.
-Target: PMI italiane e agenzie che cercano freelance esterni per subappalti.
+Sito personale professionale di Luca Vizza, freelance in Romagna che lavora online in tutta Italia.
+Offre contenuti visivi AI, social e video a PMI italiane che pubblicano tanto ma con foto e video amatoriali.
+Target: food, hospitality, beauty, retail.
+Messaggio principale: trasformo le foto fatte col telefono in immagini e video che fanno vendere.
+
+## Servizi (solo questi tre)
+1. Contenuti visivi AI → `/servizi/contenuti-visivi-ai`: foto prodotto e video/spot generati con AI partendo dalle foto del cliente
+2. Social media → `/servizi/social-media`: strategia social, piano editoriale, gestione
+3. Videomaking e video editing → `/servizi/videomaking`: riprese con attrezzatura e montaggio per i social
+
+Non offerti più (non reinserire): agente vocale AI, WhatsApp marketing, CRM, automazioni, email marketing, Meta & Google Ads, SEO & contenuti, audit/calcolatore, collaborazioni con agenzie, bandi.
 
 ## Stack tecnico
 - Framework: Next.js 14 App Router
 - Hosting: Vercel (piano gratuito)
 - Dominio: lucavizza.it (IONOS)
-- Email: Resend
-- Contenuti: file markdown nella cartella /content
+- Email: nessun invio dal sito. Il pacchetto `resend` è installato ma non più usato (da decidere con Luca se rimuoverlo)
+- Contenuti: file markdown e JSON nella cartella /content
 - Stile: Tailwind CSS
 - Animazioni: Framer Motion
-- Font: Google Fonts (Phenomena non disponibile su Google — usare self-hosted o alternativa; Sailors — self-hosted)
+- Font: Syne (titoli, variabile --font-phenomena) e DM Serif Display (body, variabile --font-sailors) da next/font, al posto di Phenomena e Sailors
 
 ## Identità visiva
 - Payoff: "Cresciamo insieme con l'AI"
 - Logo: LV con linea di colori multipli
-- Font titoli: Phenomena (self-hosted in /public/fonts)
-- Font body: Sailors (self-hosted in /public/fonts)
 - Background: #f5f0eb (warm off-white, dal brand)
 
 ### Palette colori
@@ -29,7 +36,7 @@ Target: PMI italiane e agenzie che cercano freelance esterni per subappalti.
 --color-accent-3:  #5bc783   /* verde */
 --color-accent-4:  #544fb3   /* viola */
 --color-accent-5:  #5ed5bf   /* turchese */
---color-coral:     #ee826d   /* corallo — CTA principale */
+--color-coral:     #ee826d   /* corallo — accento principale */
 --color-bg:        #f5f0eb   /* sfondo warm off-white */
 ```
 
@@ -37,101 +44,87 @@ Target: PMI italiane e agenzie che cercano freelance esterni per subappalti.
 Minimale, moderno, professionale. Aria bianca tra le sezioni. Tipografia forte.
 Le card e le sezioni usano colori accent come bordi o highlights, mai come sfondi pieni (eccetto hero/banner).
 
+## Contatto
+L'unico CTA del sito è WhatsApp: https://wa.me/393396663564 con messaggio precompilato
+"Ciao Luca, ho visto il tuo sito e vorrei info sui contenuti per i social".
+Numero mostrato in chiaro: +39 339 666 3564. Configurazione unica in `src/lib/whatsapp.ts`.
+Pulsante WhatsApp fisso su tutte le pagine pubbliche + CTA nelle sezioni. Nessun form di contatto.
+
 ## Cursore personalizzato
 Componente React globale (`CustomCursor`) che traccia il mouse.
 - Default: cerchio vuoto 20px, bordo 1.5px `#474747`
 - Hover su link/bottoni: scala a 2.5x, riempito `#ee826d` opacità 0.15
-- Hover su carosello servizi: mostra testo "scopri →"
-- Hover su FAQ: mostra "+"
 - Hover su zona social LinkedIn: bordo `#0077B5`
 - Hover su zona social Instagram: bordo `#E1306C`
 - Mobile (< 768px): disabilitato completamente
 
 ## Struttura pagine
 ```
-/                           → Home
-/servizi/automazione-ai     → Servizio AI Automation
-/servizi/marketing-digitale → Servizio Marketing Digitale
-/portfolio                  → Portfolio con case study
-/chi-sono                   → About
-/agenzie                    → Pagina per agenzie (subappalto)
-/risorse/bandi-digitalizzazione-romagna → Bandi e finanziamenti
-/audit                      → Tool Audit (form + Claude API + Resend)
-/contatti                   → Contatti
+/                                → Home
+/servizi/contenuti-visivi-ai     → Contenuti visivi AI
+/servizi/social-media            → Social media
+/servizi/videomaking             → Videomaking e video editing
+/portfolio                       → Reel dei clienti + canale Molte Cose Strane
+/chi-sono                        → About
+/contatti                        → Contatti (WhatsApp)
+/privacy                         → Informativa privacy
+/moltecosestrane/privacy|termini → Pagine legali dell'app MolteCoseStrane (NON eliminare, servono all'app)
+/open-day, /open-day/vota        → Open Day ITS (non indicizzate, non linkate)
+/clienti/*                       → Riservato a eventuali pagine private clienti (noindex, oggi nessuna)
 ```
+Redirect 301 delle URL eliminate in `next.config.mjs`.
 
 ## Home — struttura sezioni
-1. Navigation top (sticky) con link a tutte le pagine + CTA "Audit gratuito"
-2. Hero: animazione typewriter delle competenze + headline "Cresciamo insieme con l'AI" + CTA
-3. Carosello servizi: card con 5-10 parole, scroll orizzontale
-4. FAQ: 9 domande in accordion (Framer Motion per apertura/chiusura)
-5. Footer con social (LinkedIn, Instagram) + cursore personalizzato per social + P.IVA placeholder
+1. Navigation top (sticky) + pulsante WhatsApp
+2. Hero: contenuti AI in primo piano, foto da telefono → immagini e video che vendono
+3. I 3 servizi
+4. Portfolio in evidenza (reel Instagram)
+5. Ultimi video di Molte Cose Strane
+6. Chi sono in breve
+7. Contatto WhatsApp
+8. Footer
 
-## Tool Audit (/audit)
-Form condizionale a step per settore:
-- Ristorazione
-- Turismo e ospitalità
-- Benessere e salute
-- Commercio
-- Artigianato
-- Servizi professionali
-- Altro (campo libero)
+## Portfolio
+- Reel in `content/portfolio/reel.json` (URL Instagram senza parametri di tracking). Un reel compare solo con `"pubblicato": true`: va messo solo dopo l'ok del cliente
+- Nessun reel di clienti va inserito (né nominato nel repo, che è pubblico) prima dell'ok del cliente
+- Nel video editing si usano strumenti AI per velocizzare e rendere il risultato più professionale: non sono "contenuti AI"
+- Embed ufficiale Instagram (blockquote + embed.js con next/script lazyOnload), caricato solo con consenso "marketing" del banner cookie, altrimenti card con link
+- Molte Cose Strane (https://www.youtube.com/@moltecosestrane): ultimi 3 video dal feed RSS letto lato server, revalidate 6 ore, senza API key. Thumbnail con click-to-play su youtube-nocookie. Channel ID in `src/lib/youtube.ts`
+- Molte Cose Strane è l'esempio dei contenuti visivi AI (video creati con l'AI e montati da Luca). Sta in fondo al portfolio
+- Il componente `MolteCoseStrane` è lo stesso in home e in portfolio
 
-Ogni settore → domande specifiche su:
-1. Livello automazione attuale (scala 1-5 + domande aperte)
-2. Fiducia verso l'AI (scala + contesto)
-
-Flusso:
-1. Utente compila form multi-step
-2. Submit → chiamata API route `/api/audit`
-3. API route chiama Claude API (streaming)
-4. Report mostrato in tempo reale con streaming
-5. Report inviato via email con Resend
-
-Il report ha 4 sezioni:
-1. Livello maturità digitale
-2. Servizi consigliati
-3. Bandi applicabili
-4. 3 azioni immediate
+## Testi
+Frasi brevi e concrete, un'idea per sezione, niente gergo.
+Niente aggettivi gonfiati, niente "non solo X ma anche Y", niente elenchi sempre da tre, niente em dash, niente chiusure tipo "in sintesi".
+Usare la skill humanizer-it sui testi nuovi.
 
 ## Contenuti
-- Gestiti tramite file markdown in `/content/`
-- Struttura: `/content/portfolio/`, `/content/servizi/`, `/content/pagine/`
-- Niente CMS esterno — aggiornati direttamente con Claude Code
-- Frontmatter YAML per metadati (titolo, data, tags, ecc.)
+- Gestiti tramite file markdown/JSON in `/content/`
+- Struttura: `/content/portfolio/`, `/content/servizi/`
+- Niente CMS esterno, aggiornati direttamente con Claude Code
+- Frontmatter YAML per metadati
 
 ## Note importanti
-- P.IVA: placeholder nel footer "P.IVA in fase di attivazione"
+- P.IVA 04880630407, mostrata nel footer
 - Prezzi: NON visibili sul sito
-- Pesce mandarino: non inserire per ora
-- Il payoff ufficiale è "Cresciamo insieme con l'AI" (non "Marketing fatto insieme")
-- Ogni modifica ai contenuti avviene sui file markdown, non sul codice
+- Pesce mandarino: non inserire nuovi elementi
+- Il payoff ufficiale è "Cresciamo insieme con l'AI"
+- Ogni modifica ai contenuti avviene sui file markdown/JSON, non sul codice
 
 ## Variabili d'ambiente richieste
 ```
-ANTHROPIC_API_KEY=       # Per Tool Audit
-RESEND_API_KEY=          # Per invio email
-RESEND_FROM_EMAIL=       # Email mittente (es. noreply@lucavizza.it)
+ANTHROPIC_API_KEY=       # Solo per /open-day (messaggio AI)
+OPEN_DAY_KEY=            # Solo per /open-day
+UPSTASH_REDIS_REST_URL=  # Solo per /open-day
+UPSTASH_REDIS_REST_TOKEN=
 ```
 
-## Ordine di sviluppo
-1. [x] CLAUDE.md creato
-2. [ ] Inizializza progetto Next.js con Tailwind e Framer Motion
-3. [ ] Componente cursore personalizzato globale
-4. [ ] Layout base con navigation
-5. [ ] Home page completa
-6. [ ] Pagine servizi
-7. [ ] Portfolio con file markdown
-8. [ ] Chi sono
-9. [ ] Agenzie
-10. [ ] Bandi
-11. [ ] Tool Audit con Claude API e Resend
-12. [ ] Contatti
-13. [ ] Ottimizzazione SEO su tutte le pagine
-
 ## Decisioni tecniche (aggiornare ad ogni step)
+- 2026-12-15: Eliminato l'onboarding privato del cliente (pagina sotto /clienti/ e relativa API in /api/onboarding/). Nessuna pagina usa più Resend; privacy aggiornata.
+- 2026-12-14: Riposizionamento su contenuti visivi AI, social e videomaking. Eliminate /servizi/automazione-ai, /servizi/marketing-digitale, /audit (+ /api/audit), /agenzie, /risorse/bandi-digitalizzazione-romagna, /api/contact e il form contatti, i case study dei siti web. Redirect 301 in next.config.mjs. Unico CTA WhatsApp. Portfolio rifatto con reel Instagram e feed YouTube di Molte Cose Strane. Gli embed di terze parti seguono la categoria "marketing" del banner cookie (evento `lv-consent-change`).
+- 2026-12-14: Portfolio senza reel di clienti finché non arrivano gli ok. Tolto CAPS. Molte Cose Strane presentato come contenuti AI, video verticali (shorts).
 - 2026-12-13: Aggiunte /moltecosestrane/privacy e /moltecosestrane/termini (IT+EN, testo fornito da Luca, da non riscrivere) per la registrazione dell'app MolteCoseStrane Publisher su TikTok for Developers e Meta. Pubbliche e indicizzabili, in sitemap, link discreti nel footer accanto a Informativa Privacy. Componente condiviso AppLegalPage con lo stile di /privacy.
-- 2026-11-02: Aggiunta /clienti/miragia-arsn6bie, form di onboarding privato per Miragià (slug casuale, noindex + X-Robots-Tag da next.config, fuori da sitemap e robots.txt, senza nav/footer via SiteChrome). Invio con Resend in testo semplice a info@lucavizza.it da /api/onboarding/miragia, con honeypot, limite 5 invii/ora per IP (Redis se configurato, altrimenti in memoria) e nessun log del contenuto. Le password non vengono mai salvate nella bozza in localStorage.
+- 2026-11-02: Aggiunto un form di onboarding privato per un cliente sotto /clienti/ (slug casuale, noindex + X-Robots-Tag da next.config, fuori da sitemap e robots.txt, senza nav/footer via SiteChrome). Invio con Resend in testo semplice a info@lucavizza.it da /api/onboarding/, con honeypot, limite 5 invii/ora per IP (Redis se configurato, altrimenti in memoria) e nessun log del contenuto. Le password non vengono mai salvate nella bozza in localStorage.
 - 2026-09-24: Riscritti i contenuti di /open-day con il nuovo speech "1h15" concordato col tutor ITS: 6 domande (3 conoscitive consecutive senza slide, poi 3 domanda+blocco slide su bisogni/mestieri/project work), via i vecchi 7 blocchi tematici. Nuovo modello dati a layout (keyword/quote/split/icon-row/role-list) per le slide al posto del set fisso precedente.
 - 2026-09-22: Aggiunte /open-day e /open-day/vota (non indicizzate, non linkate) per sondaggi live e slide durante l'Open Day ITS Cesena. Stato condiviso su Redis (Upstash, non Supabase — non collegato al progetto) con polling ogni 1.5s invece di WebSocket, per reggere il wifi scolastico. Nuovo componente SiteChrome per escludere Navigation/Footer/CookieBanner su queste route a schermo intero.
 - 2026-07-06: Rimossa la sezione "Guide" (/guide e tutte le pagine correlate) e i link ad essa da Navigation, sitemap e pagine servizi.

@@ -19,29 +19,30 @@ const dmSerif = DM_Serif_Display({
   display: "swap",
 });
 
+const DEFAULT_TITLE = "Luca Vizza | Contenuti AI e video per i social";
+const DEFAULT_DESCRIPTION =
+  "Trasformo le foto fatte col telefono in immagini e video che fanno vendere. Contenuti visivi AI, social media e videomaking per PMI italiane.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lucavizza.it"),
   title: {
-    default: "Luca Vizza — Marketing Digitale & AI Automation",
+    default: DEFAULT_TITLE,
     template: "%s | Luca Vizza",
   },
-  description:
-    "Freelance di marketing digitale e AI automation per PMI italiane. Cresciamo insieme con l'AI.",
-  keywords: ["marketing digitale", "AI automation", "freelance", "PMI", "Romagna", "Italia"],
+  description: DEFAULT_DESCRIPTION,
   authors: [{ name: "Luca Vizza" }],
   openGraph: {
     type: "website",
     locale: "it_IT",
     url: "https://lucavizza.it",
     siteName: "Luca Vizza",
-    title: "Luca Vizza — Marketing Digitale & AI Automation",
-    description:
-      "Freelance di marketing digitale e AI automation per PMI italiane. Cresciamo insieme con l'AI.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Luca Vizza — Marketing Digitale & AI Automation",
-    description:
-      "Freelance di marketing digitale e AI automation per PMI italiane.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   robots: {
     index: true,

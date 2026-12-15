@@ -83,7 +83,7 @@ export default function AppLegalPage({
           Documenti legali
         </span>
         <h1
-          className="text-5xl font-bold text-primary mb-4 leading-none"
+          className="text-4xl md:text-5xl font-bold text-primary mb-4 leading-none [overflow-wrap:anywhere]"
           style={{ fontFamily: "Phenomena, sans-serif" }}
         >
           {title}

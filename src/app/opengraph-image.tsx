@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Luca Vizza — Marketing Digitale & AI Automation";
+export const alt = "Luca Vizza: dalle foto fatte col telefono a immagini e video che vendono";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -33,10 +33,10 @@ export default function OGImage() {
           Luca Vizza
         </div>
         <div style={{ fontSize: 36, fontWeight: 400, color: "#ee826d", marginBottom: 32 }}>
-          Marketing Digitale & AI Automation
+          Contenuti visivi AI, social e video
         </div>
         <div style={{ fontSize: 24, color: "#f5f0eb99", maxWidth: 700, lineHeight: 1.5 }}>
-          {"Cresciamo insieme con l'AI — per PMI italiane"}
+          {"Dalle foto fatte col telefono a immagini e video che vendono. Cresciamo insieme con l'AI."}
         </div>
 
         {/* Bottom right domain */}

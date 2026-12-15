@@ -4,13 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./WhatsAppButton";
 
 const links = [
-  { href: "/servizi/marketing-digitale", label: "Marketing" },
-  { href: "/servizi/automazione-ai", label: "AI Automation" },
+  { href: "/servizi/contenuti-visivi-ai", label: "Contenuti AI" },
+  { href: "/servizi/social-media", label: "Social" },
+  { href: "/servizi/videomaking", label: "Video" },
   { href: "/portfolio", label: "Lavori" },
   { href: "/chi-sono", label: "Chi sono" },
-  { href: "/agenzie", label: "Agenzie" },
 ];
 
 export default function Navigation() {
@@ -58,13 +60,16 @@ export default function Navigation() {
 
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/audit"
-            className="px-4 py-2 rounded-full bg-gradient-to-br from-[#ee826d] to-[#c8582e] text-white text-sm font-bold hover:from-[#d4602a] hover:to-[#b84d24] transition-colors"
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#127a43] text-white text-sm font-bold hover:bg-[#0e6537] transition-colors"
             style={{ fontFamily: "Phenomena, sans-serif" }}
           >
-            Calcolatore gratuito
-          </Link>
+            <WhatsAppIcon size={16} />
+            WhatsApp
+          </a>
           <Link href="/pesce" className="opacity-50 hover:opacity-80 transition-opacity duration-300 hidden lg:block" title="🐠">
             <Image src="/pesce-mandarino-1-nobg.png" alt="" width={60} height={31} className="drop-shadow-sm" />
           </Link>
@@ -75,6 +80,7 @@ export default function Navigation() {
           className="md:hidden flex flex-col gap-1.5 p-2"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Menu"
+          aria-expanded={menuOpen}
         >
           <span className={`block w-6 h-0.5 bg-primary transition-all duration-200 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
           <span className={`block w-6 h-0.5 bg-primary transition-all duration-200 ${menuOpen ? "opacity-0" : ""}`} />
@@ -105,14 +111,17 @@ export default function Navigation() {
                 </li>
               ))}
               <li className="pt-2">
-                <Link
-                  href="/audit"
-                  className="inline-block px-6 py-3 rounded-full bg-gradient-to-br from-[#ee826d] to-[#c8582e] text-white font-bold hover:from-[#d4602a] hover:to-[#b84d24] transition-colors"
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#127a43] text-white font-bold hover:bg-[#0e6537] transition-colors"
                   style={{ fontFamily: "Phenomena, sans-serif" }}
                   onClick={() => setMenuOpen(false)}
                 >
-                  Calcolatore gratuito
-                </Link>
+                  <WhatsAppIcon size={18} />
+                  Scrivimi su WhatsApp
+                </a>
               </li>
               <li className="border-t border-primary/10 pt-4">
                 <Link

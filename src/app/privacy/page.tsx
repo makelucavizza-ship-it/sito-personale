@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           Informativa sulla Privacy
         </h1>
         <p className="text-primary/50 text-sm mb-12">
-          Ultimo aggiornamento: 28 aprile 2026 — ai sensi del Reg. UE 2016/679 (GDPR)
+          Ultimo aggiornamento: 15 dicembre 2026, ai sensi del Reg. UE 2016/679 (GDPR)
         </p>
 
         <div className="prose-custom space-y-10 text-primary/80 leading-relaxed">
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
               1. Titolare del trattamento
             </h2>
             <p className="text-sm leading-relaxed">
-              Luca Vizza — freelance marketing digitale e AI automation.<br />
+              Luca Vizza, freelance: contenuti visivi AI, social media e videomaking.<br />
               Email: <a href="mailto:info@lucavizza.it" className="text-coral underline underline-offset-2">info@lucavizza.it</a><br />
               P.IVA 04880630407<br />
               Per qualsiasi richiesta relativa ai tuoi dati, scrivi all&apos;indirizzo sopra.
@@ -46,27 +46,13 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4 text-sm">
               <div>
-                <p className="font-bold text-primary mb-1">Calcolatore gratuito (/audit)</p>
+                <p className="font-bold text-primary mb-1">Contatto via WhatsApp ed email</p>
                 <p>
-                  Raccogliamo: nome, email, nome dell&apos;attività, città, settore, risposte ai
-                  questionari (livello di automazione, numero di prenotazioni/preventivi, tariffa
-                  oraria, fiducia verso l&apos;AI). Questi dati vengono usati per:
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-primary/70">
-                  <li>Generare un report personalizzato tramite intelligenza artificiale (Claude di Anthropic);</li>
-                  <li>Effettuare ricerche online sulla tua attività tramite API di terze parti (SerpAPI, Jina AI) per personalizzare il report;</li>
-                  <li>Inviarti il report via email;</li>
-                  <li>Inviarmi una notifica interna con i tuoi dati di contatto.</li>
-                </ul>
-                <p className="mt-2">
-                  Base giuridica: esecuzione di misure precontrattuali su richiesta dell&apos;interessato (art. 6.1.b GDPR).
-                </p>
-              </div>
-
-              <div>
-                <p className="font-bold text-primary mb-1">Modulo di contatto (/contatti)</p>
-                <p>
-                  Raccogliamo: nome, email, messaggio. Usati esclusivamente per rispondere alla tua richiesta.
+                  Il sito non ha moduli di contatto pubblici. Se mi scrivi su WhatsApp o via email,
+                  tratto il tuo numero o indirizzo, il nome e quello che mi invii (testi, foto, video)
+                  solo per risponderti e, se lavoriamo insieme, per svolgere il servizio.
+                  WhatsApp è un servizio di WhatsApp Ireland Ltd (gruppo Meta), che tratta i dati
+                  secondo la propria informativa.
                 </p>
                 <p className="mt-2">
                   Base giuridica: esecuzione di misure precontrattuali su richiesta dell&apos;interessato (art. 6.1.b GDPR).
@@ -116,11 +102,22 @@ export default function PrivacyPage() {
                 </p>
               </div>
               <div>
-                <p className="font-bold text-primary">Cookie di marketing (solo con consenso)</p>
+                <p className="font-bold text-primary">Video YouTube (solo al click)</p>
                 <p className="text-primary/70">
-                  Cookie utilizzati per campagne pubblicitarie personalizzate. Attivi solo se hai prestato
-                  esplicito consenso. Attualmente non utilizziamo reti pubblicitarie di terze parti su
-                  questo sito.
+                  I video del canale Molte Cose Strane sono mostrati come anteprime servite dal nostro
+                  sito. Il player di YouTube (Google) si carica solo quando premi play, nella modalità
+                  &quot;privacy avanzata&quot; (youtube-nocookie.com).
+                </p>
+              </div>
+              <div>
+                <p className="font-bold text-primary">Cookie di marketing e contenuti di Instagram (solo con consenso)</p>
+                <p className="text-primary/70">
+                  Attualmente non utilizziamo reti pubblicitarie su questo sito. Questa categoria copre
+                  i reel di Instagram incorporati nelle pagine (portfolio e home): lo script di Instagram
+                  (Meta Platforms Ireland Ltd) può impostare cookie e ricevere il tuo indirizzo IP, per
+                  questo si carica solo se hai acconsentito ai cookie di marketing o se premi
+                  &quot;Mostra il reel qui&quot; sul singolo contenuto. In alternativa puoi aprire il reel
+                  direttamente su Instagram.
                 </p>
               </div>
             </div>
@@ -143,38 +140,6 @@ export default function PrivacyPage() {
             </h2>
             <div className="text-sm space-y-4">
               <div>
-                <p className="font-bold text-primary">Anthropic, PBC (Claude AI)</p>
-                <p className="text-primary/70">
-                  Le risposte del calcolatore gratuito vengono elaborate dall&apos;API di Anthropic per
-                  generare il report personalizzato. I dati trasmessi includono le risposte al
-                  questionario. Per dettagli:{" "}
-                  <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral underline underline-offset-2">
-                    anthropic.com/privacy
-                  </a>.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold text-primary">SerpAPI, LLC</p>
-                <p className="text-primary/70">
-                  Utilizzato dal calcolatore gratuito per recuperare informazioni pubbliche sull&apos;attività
-                  dell&apos;utente (scheda Google My Business, risultati di ricerca) al fine di personalizzare
-                  il report. I dati trasmessi includono nome dell&apos;attività e città. Per dettagli:{" "}
-                  <a href="https://serpapi.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral underline underline-offset-2">
-                    serpapi.com/privacy
-                  </a>.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold text-primary">Jina AI GmbH</p>
-                <p className="text-primary/70">
-                  Utilizzato dal calcolatore gratuito per la lettura di pagine web pubbliche al fine di
-                  arricchire il report con informazioni sull&apos;attività. Per dettagli:{" "}
-                  <a href="https://jina.ai/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-coral underline underline-offset-2">
-                    jina.ai/privacy-policy
-                  </a>.
-                </p>
-              </div>
-              <div>
                 <p className="font-bold text-primary">Google LLC (Google Analytics 4)</p>
                 <p className="text-primary/70">
                   Utilizziamo Google Analytics 4 per statistiche di navigazione aggregate, solo con il tuo
@@ -185,16 +150,6 @@ export default function PrivacyPage() {
                   </a>.
                   Per opt-out: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-coral underline underline-offset-2">
                     Google Analytics Opt-out
-                  </a>.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold text-primary">Resend, Inc.</p>
-                <p className="text-primary/70">
-                  Utilizziamo Resend per l&apos;invio delle email (report del calcolatore e notifiche
-                  interne). I dati trasmessi includono nome, email e contenuto del report. Per dettagli:{" "}
-                  <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-coral underline underline-offset-2">
-                    resend.com/legal/privacy-policy
                   </a>.
                 </p>
               </div>
@@ -216,7 +171,7 @@ export default function PrivacyPage() {
               5. Trasferimento dati extra-UE
             </h2>
             <p className="text-sm leading-relaxed">
-              Anthropic, SerpAPI, Jina AI, Google e Resend hanno sede negli USA. Il trasferimento è
+              Google e Meta (per Instagram e WhatsApp, tramite le società del gruppo) possono trasferire dati negli USA. Il trasferimento è
               coperto da clausole contrattuali standard (SCC) approvate dalla Commissione Europea o da
               meccanismi equivalenti (es. Data Privacy Framework UE-USA). Non vengono trasferiti altri
               dati al di fuori dell&apos;UE.
@@ -228,7 +183,7 @@ export default function PrivacyPage() {
               6. Conservazione dei dati
             </h2>
             <p className="text-sm leading-relaxed">
-              I dati del calcolatore e del modulo contatti sono conservati nelle email ricevute per
+              I messaggi che mi invii sono conservati per
               un massimo di 24 mesi, salvo obblighi di legge o richiesta di cancellazione anticipata.
               Le preferenze cookie vengono memorizzate nel tuo browser (localStorage) con durata di
               12 mesi e non su server.
