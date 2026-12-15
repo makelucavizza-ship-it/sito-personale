@@ -25,7 +25,6 @@ const nextConfig = {
     return [
       // Pagine private per i clienti: mai indicizzate
       { source: "/clienti/:path*", headers: noindex },
-      { source: "/api/onboarding/:path*", headers: noindex },
     ];
   },
 };

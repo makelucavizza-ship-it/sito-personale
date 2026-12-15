@@ -285,10 +285,10 @@ Ogni pagina servizio chiude con "Un esempio" (i reel di quel servizio, se ci son
 
 - Titolare: "freelance marketing digitale e AI automation" → "freelance: contenuti visivi AI, social media e videomaking". Data aggiornata al 14 dicembre 2026.
 - Tolte: la sezione "Calcolatore gratuito (/audit)", "Modulo di contatto (/contatti)", i sub-processor Anthropic, SerpAPI e Jina AI.
-- Aggiunte: "Contatto via WhatsApp ed email", "Moduli riservati ai clienti", "Video YouTube (solo al click)". La voce cookie di marketing ora spiega che copre gli embed di Instagram.
-- Resend: ora descritto per i moduli riservati ai clienti, non più per il report del calcolatore.
-- Trasferimento extra-UE: "Anthropic, SerpAPI, Jina AI, Google e Resend…" → "Google, Resend e Meta (per Instagram e WhatsApp, tramite le società del gruppo)…".
-- Conservazione: "I dati del calcolatore e del modulo contatti…" → "I messaggi e i dati dei moduli riservati ai clienti…".
+- Aggiunte: "Contatto via WhatsApp ed email", "Video YouTube (solo al click)". La voce cookie di marketing ora spiega che copre gli embed di Instagram.
+- Resend: tolto (dopo l'eliminazione dell'onboarding clienti il sito non invia più email).
+- Trasferimento extra-UE: "Anthropic, SerpAPI, Jina AI, Google e Resend…" → "Google e Meta (per Instagram e WhatsApp, tramite le società del gruppo)…".
+- Conservazione: "I dati del calcolatore e del modulo contatti…" → "I messaggi che mi invii…".
 
 **Da rivedere tu**: è un testo legale, ricontrollalo o fallo vedere a chi ti segue.
 

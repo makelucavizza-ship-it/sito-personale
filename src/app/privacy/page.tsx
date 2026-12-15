@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           Informativa sulla Privacy
         </h1>
         <p className="text-primary/50 text-sm mb-12">
-          Ultimo aggiornamento: 14 dicembre 2026, ai sensi del Reg. UE 2016/679 (GDPR)
+          Ultimo aggiornamento: 15 dicembre 2026, ai sensi del Reg. UE 2016/679 (GDPR)
         </p>
 
         <div className="prose-custom space-y-10 text-primary/80 leading-relaxed">
@@ -56,15 +56,6 @@ export default function PrivacyPage() {
                 </p>
                 <p className="mt-2">
                   Base giuridica: esecuzione di misure precontrattuali su richiesta dell&apos;interessato (art. 6.1.b GDPR).
-                </p>
-              </div>
-
-              <div>
-                <p className="font-bold text-primary mb-1">Moduli riservati ai clienti</p>
-                <p>
-                  Alcune pagine non pubbliche, raggiungibili solo con un link inviato al cliente,
-                  raccolgono le informazioni necessarie per avviare il lavoro. I dati mi arrivano via
-                  email e servono solo a quello.
                 </p>
               </div>
 
@@ -163,16 +154,6 @@ export default function PrivacyPage() {
                 </p>
               </div>
               <div>
-                <p className="font-bold text-primary">Resend, Inc.</p>
-                <p className="text-primary/70">
-                  Utilizziamo Resend per inviarci le email generate dai moduli riservati ai clienti.
-                  I dati trasmessi sono quelli inseriti nel modulo. Per dettagli:{" "}
-                  <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-coral underline underline-offset-2">
-                    resend.com/legal/privacy-policy
-                  </a>.
-                </p>
-              </div>
-              <div>
                 <p className="font-bold text-primary">Vercel, Inc.</p>
                 <p className="text-primary/70">
                   Il sito è ospitato su Vercel. I server Vercel elaborano le richieste HTTP in Europa
@@ -190,7 +171,7 @@ export default function PrivacyPage() {
               5. Trasferimento dati extra-UE
             </h2>
             <p className="text-sm leading-relaxed">
-              Google, Resend e Meta (per Instagram e WhatsApp, tramite le società del gruppo) possono trasferire dati negli USA. Il trasferimento è
+              Google e Meta (per Instagram e WhatsApp, tramite le società del gruppo) possono trasferire dati negli USA. Il trasferimento è
               coperto da clausole contrattuali standard (SCC) approvate dalla Commissione Europea o da
               meccanismi equivalenti (es. Data Privacy Framework UE-USA). Non vengono trasferiti altri
               dati al di fuori dell&apos;UE.
@@ -202,7 +183,7 @@ export default function PrivacyPage() {
               6. Conservazione dei dati
             </h2>
             <p className="text-sm leading-relaxed">
-              I messaggi e i dati dei moduli riservati ai clienti sono conservati per
+              I messaggi che mi invii sono conservati per
               un massimo di 24 mesi, salvo obblighi di legge o richiesta di cancellazione anticipata.
               Le preferenze cookie vengono memorizzate nel tuo browser (localStorage) con durata di
               12 mesi e non su server.

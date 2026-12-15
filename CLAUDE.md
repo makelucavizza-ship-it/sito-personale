@@ -17,7 +17,7 @@ Non offerti più (non reinserire): agente vocale AI, WhatsApp marketing, CRM, au
 - Framework: Next.js 14 App Router
 - Hosting: Vercel (piano gratuito)
 - Dominio: lucavizza.it (IONOS)
-- Email: Resend (solo per il form di onboarding clienti /clienti/*)
+- Email: nessun invio dal sito. Il pacchetto `resend` è installato ma non più usato (da decidere con Luca se rimuoverlo)
 - Contenuti: file markdown e JSON nella cartella /content
 - Stile: Tailwind CSS
 - Animazioni: Framer Motion
@@ -70,7 +70,7 @@ Componente React globale (`CustomCursor`) che traccia il mouse.
 /privacy                         → Informativa privacy
 /moltecosestrane/privacy|termini → Pagine legali dell'app MolteCoseStrane (NON eliminare, servono all'app)
 /open-day, /open-day/vota        → Open Day ITS (non indicizzate, non linkate)
-/clienti/*                       → Pagine private clienti (noindex)
+/clienti/*                       → Riservato a eventuali pagine private clienti (noindex, oggi nessuna)
 ```
 Redirect 301 delle URL eliminate in `next.config.mjs`.
 
@@ -105,7 +105,7 @@ Usare la skill humanizer-it sui testi nuovi.
 - Frontmatter YAML per metadati
 
 ## Note importanti
-- P.IVA: placeholder nel footer "P.IVA in fase di attivazione"
+- P.IVA 04880630407, mostrata nel footer
 - Prezzi: NON visibili sul sito
 - Pesce mandarino: non inserire nuovi elementi
 - Il payoff ufficiale è "Cresciamo insieme con l'AI"
@@ -113,19 +113,18 @@ Usare la skill humanizer-it sui testi nuovi.
 
 ## Variabili d'ambiente richieste
 ```
-RESEND_API_KEY=          # Invio email del form onboarding clienti
-RESEND_FROM_EMAIL=       # Email mittente (es. noreply@lucavizza.it)
 ANTHROPIC_API_KEY=       # Solo per /open-day (messaggio AI)
 OPEN_DAY_KEY=            # Solo per /open-day
-UPSTASH_REDIS_REST_URL=  # Open Day e rate limit onboarding
+UPSTASH_REDIS_REST_URL=  # Solo per /open-day
 UPSTASH_REDIS_REST_TOKEN=
 ```
 
 ## Decisioni tecniche (aggiornare ad ogni step)
+- 2026-12-15: Eliminato l'onboarding privato del cliente (pagina sotto /clienti/ e relativa API in /api/onboarding/). Nessuna pagina usa più Resend; privacy aggiornata.
 - 2026-12-14: Riposizionamento su contenuti visivi AI, social e videomaking. Eliminate /servizi/automazione-ai, /servizi/marketing-digitale, /audit (+ /api/audit), /agenzie, /risorse/bandi-digitalizzazione-romagna, /api/contact e il form contatti, i case study dei siti web. Redirect 301 in next.config.mjs. Unico CTA WhatsApp. Portfolio rifatto con reel Instagram e feed YouTube di Molte Cose Strane. Gli embed di terze parti seguono la categoria "marketing" del banner cookie (evento `lv-consent-change`).
 - 2026-12-14: Portfolio senza reel di clienti finché non arrivano gli ok. Tolto CAPS. Molte Cose Strane presentato come contenuti AI, video verticali (shorts).
 - 2026-12-13: Aggiunte /moltecosestrane/privacy e /moltecosestrane/termini (IT+EN, testo fornito da Luca, da non riscrivere) per la registrazione dell'app MolteCoseStrane Publisher su TikTok for Developers e Meta. Pubbliche e indicizzabili, in sitemap, link discreti nel footer accanto a Informativa Privacy. Componente condiviso AppLegalPage con lo stile di /privacy.
-- 2026-11-02: Aggiunta /clienti/miragia-arsn6bie, form di onboarding privato per Miragià (slug casuale, noindex + X-Robots-Tag da next.config, fuori da sitemap e robots.txt, senza nav/footer via SiteChrome). Invio con Resend in testo semplice a info@lucavizza.it da /api/onboarding/miragia, con honeypot, limite 5 invii/ora per IP (Redis se configurato, altrimenti in memoria) e nessun log del contenuto. Le password non vengono mai salvate nella bozza in localStorage.
+- 2026-11-02: Aggiunto un form di onboarding privato per un cliente sotto /clienti/ (slug casuale, noindex + X-Robots-Tag da next.config, fuori da sitemap e robots.txt, senza nav/footer via SiteChrome). Invio con Resend in testo semplice a info@lucavizza.it da /api/onboarding/, con honeypot, limite 5 invii/ora per IP (Redis se configurato, altrimenti in memoria) e nessun log del contenuto. Le password non vengono mai salvate nella bozza in localStorage.
 - 2026-09-24: Riscritti i contenuti di /open-day con il nuovo speech "1h15" concordato col tutor ITS: 6 domande (3 conoscitive consecutive senza slide, poi 3 domanda+blocco slide su bisogni/mestieri/project work), via i vecchi 7 blocchi tematici. Nuovo modello dati a layout (keyword/quote/split/icon-row/role-list) per le slide al posto del set fisso precedente.
 - 2026-09-22: Aggiunte /open-day e /open-day/vota (non indicizzate, non linkate) per sondaggi live e slide durante l'Open Day ITS Cesena. Stato condiviso su Redis (Upstash, non Supabase — non collegato al progetto) con polling ogni 1.5s invece di WebSocket, per reggere il wifi scolastico. Nuovo componente SiteChrome per escludere Navigation/Footer/CookieBanner su queste route a schermo intero.
 - 2026-07-06: Rimossa la sezione "Guide" (/guide e tutte le pagine correlate) e i link ad essa da Navigation, sitemap e pagine servizi.
