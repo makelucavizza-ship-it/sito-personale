@@ -1,10 +1,11 @@
-import { getLatestVideos, MCS_CHANNEL_URL, type YouTubeVideo } from "@/lib/youtube";
+import { getVideos, MCS_CHANNEL_URL, type VideoSort, type YouTubeVideo } from "@/lib/youtube";
 import Link from "next/link";
 import YouTubeLite from "./YouTubeLite";
 
 // Ultimi 3 video del canale. Usato in home e in /portfolio.
-export default async function MolteCoseStrane() {
-  const videos = await getLatestVideos(3);
+// Home: i 3 più visti. Portfolio: i 3 più recenti.
+export default async function MolteCoseStrane({ sort = "recent" }: { sort?: VideoSort }) {
+  const videos = await getVideos(3, sort);
   return <MolteCoseStraneView videos={videos} />;
 }
 

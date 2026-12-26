@@ -17,7 +17,11 @@ export interface YouTubeVideo {
   thumbnail: string;
   // Shorts verticali: il feed li linka come /shorts/ID
   isShort: boolean;
+  // Visualizzazioni riportate dal feed (media:statistics), 0 se assenti
+  views: number;
 }
+
+export type VideoSort = "recent" | "popular";
 
 async function resolveChannelId(): Promise<string | null> {
   if (MCS_CHANNEL_ID) return MCS_CHANNEL_ID;
@@ -48,7 +52,8 @@ function decodeXml(s: string): string {
     .replace(/&amp;/g, "&");
 }
 
-export function parseFeed(xml: string, limit: number): YouTubeVideo[] {
+// Tutti i video del feed, nell'ordine del feed (dal più recente).
+export function parseFeed(xml: string): YouTubeVideo[] {
   const entries = xml.split("<entry>").slice(1);
   const videos: YouTubeVideo[] = [];
   for (const entry of entries) {
@@ -56,6 +61,7 @@ export function parseFeed(xml: string, limit: number): YouTubeVideo[] {
     const title = entry.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const published = entry.match(/<published>([^<]+)<\/published>/)?.[1] ?? "";
     const link = entry.match(/<link rel="alternate" href="([^"]+)"/)?.[1] ?? "";
+    const views = Number(entry.match(/<media:statistics views="(\d+)"/)?.[1] ?? 0);
     if (!id || !title) continue;
     videos.push({
       id,
@@ -64,13 +70,15 @@ export function parseFeed(xml: string, limit: number): YouTubeVideo[] {
       thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
       // Il canale pubblica shorts: senza link nel feed si assume formato verticale
       isShort: link ? link.includes("/shorts/") : true,
+      views,
     });
-    if (videos.length >= limit) break;
   }
   return videos;
 }
 
-export async function getLatestVideos(limit = 3): Promise<YouTubeVideo[]> {
+// Il feed RSS contiene solo gli ultimi 15 video del canale: "popular" ordina
+// per visualizzazioni quei 15, non l'intero archivio.
+export async function getVideos(limit = 3, sort: VideoSort = "recent"): Promise<YouTubeVideo[]> {
   const channelId = await resolveChannelId();
   if (!channelId) return [];
   try {
@@ -79,7 +87,9 @@ export async function getLatestVideos(limit = 3): Promise<YouTubeVideo[]> {
       { next: { revalidate: REVALIDATE_SECONDS } }
     );
     if (!res.ok) return [];
-    return parseFeed(await res.text(), limit);
+    const videos = parseFeed(await res.text());
+    if (sort === "popular") videos.sort((a, b) => b.views - a.views);
+    return videos.slice(0, limit);
   } catch {
     return [];
   }
