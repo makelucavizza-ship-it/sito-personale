@@ -79,7 +79,7 @@ Redirect 301 delle URL eliminate in `next.config.mjs`.
 2. Hero: contenuti AI in primo piano, foto da telefono → immagini e video che vendono
 3. I 3 servizi
 4. Portfolio in evidenza (reel Instagram)
-5. Ultimi video di Molte Cose Strane
+5. I 3 video più visti di Molte Cose Strane (calcolati sugli ultimi 15 del feed RSS, il massimo che il feed espone)
 6. Chi sono in breve
 7. Contatto WhatsApp
 8. Footer
@@ -89,7 +89,7 @@ Redirect 301 delle URL eliminate in `next.config.mjs`.
 - Nessun reel di clienti va inserito (né nominato nel repo, che è pubblico) prima dell'ok del cliente
 - Nel video editing si usano strumenti AI per velocizzare e rendere il risultato più professionale: non sono "contenuti AI"
 - Embed ufficiale Instagram (blockquote + embed.js con next/script lazyOnload), caricato solo con consenso "marketing" del banner cookie, altrimenti card con link
-- Molte Cose Strane (https://www.youtube.com/@moltecosestrane): ultimi 3 video dal feed RSS letto lato server, revalidate 6 ore, senza API key. Thumbnail con click-to-play su youtube-nocookie. Channel ID in `src/lib/youtube.ts`
+- Molte Cose Strane (https://www.youtube.com/@moltecosestrane): in home i 3 più visti, nel portfolio i 3 più recenti, dal feed RSS letto lato server, revalidate 6 ore, senza API key. Thumbnail con click-to-play su youtube-nocookie. Channel ID in `src/lib/youtube.ts`
 - Molte Cose Strane è l'esempio dei contenuti visivi AI (video creati con l'AI e montati da Luca). Sta in fondo al portfolio
 - Il componente `MolteCoseStrane` è lo stesso in home e in portfolio
 
@@ -120,6 +120,7 @@ UPSTASH_REDIS_REST_TOKEN=
 ```
 
 ## Decisioni tecniche (aggiornare ad ogni step)
+- 2026-12-26: In home Molte Cose Strane mostra i 3 video più visti (views da media:statistics del feed RSS, sugli ultimi 15 video). Il portfolio resta sui più recenti.
 - 2026-12-15: Eliminato l'onboarding privato del cliente (pagina sotto /clienti/ e relativa API in /api/onboarding/). Nessuna pagina usa più Resend; privacy aggiornata.
 - 2026-12-14: Riposizionamento su contenuti visivi AI, social e videomaking. Eliminate /servizi/automazione-ai, /servizi/marketing-digitale, /audit (+ /api/audit), /agenzie, /risorse/bandi-digitalizzazione-romagna, /api/contact e il form contatti, i case study dei siti web. Redirect 301 in next.config.mjs. Unico CTA WhatsApp. Portfolio rifatto con reel Instagram e feed YouTube di Molte Cose Strane. Gli embed di terze parti seguono la categoria "marketing" del banner cookie (evento `lv-consent-change`).
 - 2026-12-14: Portfolio senza reel di clienti finché non arrivano gli ok. Tolto CAPS. Molte Cose Strane presentato come contenuti AI, video verticali (shorts).
